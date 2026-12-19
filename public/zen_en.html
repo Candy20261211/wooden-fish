@@ -81,6 +81,10 @@
   @media (max-width:700px){
     .chip.tool{font-size:7px!important;padding:2px 5px!important}
   }
+  @keyframes btnBreath{0%,100%{box-shadow:0 0 0 1px rgba(233,201,143,.10),0 0 10px rgba(233,201,143,.12)}50%{box-shadow:0 0 0 2px rgba(233,201,143,.32),0 0 24px rgba(233,201,143,.45)}}
+  #btnStrike,#btnTheme{animation:btnBreath 2.8s ease-in-out infinite;border-radius:999px;transition:transform .08s ease}
+  #btnStrike:hover,#btnTheme:hover{animation:none;box-shadow:0 0 0 2px rgba(233,201,143,.5),0 0 28px rgba(233,201,143,.6)}
+  #btnStrike:active,#btnTheme:active{transform:scale(.97)}
   .hot{position:absolute;background:transparent;border:0;padding:0;cursor:pointer;border-radius:14px;z-index:25}
   #hitFish{left:22%;top:18%;width:50%;height:46%;border-radius:40%}
   #btnStrike{left:35%;top:64.5%;width:30%;height:8%}
