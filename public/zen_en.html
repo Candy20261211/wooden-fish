@@ -41,7 +41,7 @@
 
   #btnStrike,#btnTheme{z-index:25}
 @keyframes tflash{0%{opacity:0}30%{opacity:.55}100%{opacity:0}}
-  .tflash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%, rgba(255,240,200,.9), rgba(233,201,143,.25) 45%, transparent 70%);animation:tflash .5s ease-out forwards;pointer-events:none;z-index:60}
+  .tflash{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:radial-gradient(circle at 50% 50%, rgba(255,240,200,.9), rgba(233,201,143,.25) 45%, transparent 70%);animation:tflash .5s ease-out forwards;pointer-events:none;z-index:2}
 
   @media (max-width:700px){
     #panelWrap{left:6px;right:6px;width:auto;bottom:4px;max-height:14vh;zoom:.62;border-radius:12px}
@@ -349,7 +349,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
   }
   async function changeTheme(){
     tick();
-    (function(){ var f=document.createElement('div'); f.className='tflash'; document.getElementById('scene').appendChild(f); setTimeout(function(){f.remove();},520); })();
+    (function(){ var b=document.getElementById('btnTheme'); if(!b) return; var f=document.createElement('div'); f.className='tflash'; b.appendChild(f); setTimeout(function(){f.remove();},520); })();
     themeIdx=(themeIdx+1)%themes.length;
     if(window.__coins){ window.__coins.forEach(function(e){e.remove();}); window.__coins=[]; }
     document.getElementById('scene').setAttribute('data-t',themeIdx);
