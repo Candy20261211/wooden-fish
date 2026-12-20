@@ -125,7 +125,7 @@
   #planetOv.jit{animation:planetJit .7s cubic-bezier(.25,.8,.3,1)}
   #scene[data-t="0"] #mallet{transform:rotate(7deg) scaleX(-1)}
   #planetClip{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;display:none;z-index:4;pointer-events:none;perspective:1600px}
-  #planetLayer{position:absolute;left:36%;top:29.6%;width:28%;height:auto;display:block;pointer-events:none;transform-origin:50% 50%;will-change:transform}
+  #planetLayer{position:absolute;left:34%;top:32%;width:32%;height:auto;display:block;pointer-events:none;transform-origin:50% 50%;will-change:transform}
 
   @keyframes planetLayerAnim{0%{transform:none}16%{transform:scale(1.06,.9) rotate(-6deg)}34%{transform:scale(.96,1.07) rotate(4.5deg)}52%{transform:scale(1.03,.98) rotate(-2.5deg)}70%{transform:scale(.99,1.02) rotate(1.2deg)}86%{transform:scale(1.01,.995)}100%{transform:none}}
   #planetLayer.jit{animation:planetLayerAnim .7s cubic-bezier(.25,.8,.3,1)}
@@ -393,7 +393,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
   
   (function(){ var cs=document.getElementById('clouds'); if(!cs) return; var pts=[[-20,22,46,14],[-55,40,34,11],[-10,52,40,12],[-70,64,30,10],[20,30,30,10]]; for(var i=0;i<pts.length;i++){ var d=document.createElement('i'); var start=pts[i][0]; d.style.cssText='left:'+start+'%;top:'+pts[i][1]+'%;width:'+pts[i][2]+'%;height:'+pts[i][3]+'%;--cx:'+(165+Math.random()*30)+'%;animation-duration:'+(14+Math.random()*12).toFixed(1)+'s;animation-delay:'+(-Math.random()*14).toFixed(1)+'s'; cs.appendChild(d); } })();
   (function(){ var ms=document.getElementById('mist'); if(!ms) return; var pts=[[2,36],[16,52],[30,44],[44,60],[58,50],[72,58],[86,42],[8,64],[50,34],[92,62],[64,36]]; for(var i=0;i<pts.length;i++){ var d=document.createElement('i'); var w=(22+Math.random()*16).toFixed(1); d.style.cssText='left:'+pts[i][0]+'%;top:'+pts[i][1]+'%;width:'+w+'%;height:'+(w*0.42).toFixed(1)+'%;animation-duration:'+(18+Math.random()*16).toFixed(1)+'s;animation-delay:'+(-Math.random()*30).toFixed(1)+'s;'; ms.appendChild(d); } })();
-  (function(){ var st=document.getElementById('stars'); if(!st) return; var pts=[[38,27.5],[42,23],[46,20.5],[50,19.5],[54,20.5],[58,23],[62,27.5],[36,32],[64,32],[50,17]]; var gl=['✦']; for(var i=0;i<pts.length;i++){ var d=document.createElement('i'); var sz=(0.5+Math.random()*0.45).toFixed(2); d.textContent=gl[i%gl.length]; d.style.cssText='left:'+pts[i][0]+'%;top:'+pts[i][1]+'%;font-size:'+sz+'vw;animation-delay:'+(-Math.random()*3.2)+'s;animation-duration:'+(1.5+Math.random()*4.8).toFixed(2)+'s'; st.appendChild(d); }
+  (function(){ var st=document.getElementById('stars'); if(!st) return; var pts=[[37,30],[41,25],[46,22],[50,21],[54,22],[59,25],[63,30],[35,34.5],[65,34.5],[50,18.5]]; var gl=['✦']; for(var i=0;i<pts.length;i++){ var d=document.createElement('i'); var sz=(0.5+Math.random()*0.45).toFixed(2); d.textContent=gl[i%gl.length]; d.style.cssText='left:'+pts[i][0]+'%;top:'+pts[i][1]+'%;font-size:'+sz+'vw;animation-delay:'+(-Math.random()*3.2)+'s;animation-duration:'+(1.5+Math.random()*4.8).toFixed(2)+'s'; st.appendChild(d); }
     var ypts=[[3,36],[10,18],[18,50],[29,22],[80,40],[86,18],[94,32],[72,52]];
     for(var k=0;k<ypts.length;k++){ var y=document.createElement('i'); var ys=(0.5+Math.random()*0.4).toFixed(2); y.textContent='✦'; y.style.cssText='left:'+ypts[k][0]+'%;top:'+ypts[k][1]+'%;font-size:'+ys+'vw;color:#ffe6a0;text-shadow:0 0 6px rgba(255,214,130,.95);animation-delay:'+(-Math.random()*3.2)+'s;animation-duration:'+(1.1+Math.random()*3.6).toFixed(2)+'s'; st.appendChild(y); } })();
   async function changeTheme(){
@@ -724,7 +724,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
       var dots=od.children;
       if(window.__oAng===undefined) window.__oAng=0;
       window.__oAng=(window.__oAng+window.__pSpd*0.9*dt);
-      var cx=50, cy=43.4, rx=21.5, ry=6.2;
+      var cx=50, cy=47.6, rx=24.5, ry=7.0;
       for(var i=0;i<dots.length;i++){
         var a=Math.toRadians ? 0 : 0;
         var ang=(window.__oAng + i*360/dots.length)*Math.PI/180;
