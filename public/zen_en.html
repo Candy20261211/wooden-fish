@@ -199,7 +199,20 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
         var a=new Audio('sfx_mokugyo.mp3'); a.play().catch(function(){});
         return;
       }
-      if(themeIdx===1){ (function(){ var o3=actx.createOscillator(), g3=actx.createGain(); o3.type='sine'; o3.frequency.setValueAtTime(170,t); o3.frequency.exponentialRampToValueAtTime(340,t+0.07); o3.frequency.exponentialRampToValueAtTime(150,t+0.22); g3.gain.setValueAtTime(0.28,t); g3.gain.exponentialRampToValueAtTime(0.001,t+0.3); o3.connect(g3); g3.connect(actx.destination); o3.start(t); o3.stop(t+0.32); })(); }
+      if(themeIdx===1){
+        (function(){
+          var dur=0.24; var bf=actx.createBuffer(1,Math.floor(actx.sampleRate*dur),actx.sampleRate); var dd=bf.getChannelData(0);
+          for(var i=0;i<dd.length;i++){ dd[i]=(Math.random()*2-1)*Math.pow(1-i/dd.length,2); }
+          var src=actx.createBufferSource(); src.buffer=bf;
+          var lp=actx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.setValueAtTime(1100,t); lp.frequency.exponentialRampToValueAtTime(260,t+0.2);
+          var ng=actx.createGain(); ng.gain.setValueAtTime(0.4,t); ng.gain.exponentialRampToValueAtTime(0.001,t+0.24);
+          src.connect(lp); lp.connect(ng); ng.connect(actx.destination); src.start(t);
+          var o3=actx.createOscillator(), g3=actx.createGain(); o3.type='sine'; o3.frequency.setValueAtTime(300,t); o3.frequency.exponentialRampToValueAtTime(110,t+0.18);
+          g3.gain.setValueAtTime(0.26,t); g3.gain.exponentialRampToValueAtTime(0.001,t+0.32);
+          o3.connect(g3); g3.connect(actx.destination); o3.start(t); o3.stop(t+0.34);
+        })();
+        return;
+      }
       var o=actx.createOscillator(), g=actx.createGain();
       o.type='sine'; o.frequency.setValueAtTime([320,260,400,180,1500][themeIdx]||320,t);
       o.frequency.exponentialRampToValueAtTime([140,110,180,90,300][themeIdx]||140,t+0.12);
@@ -449,8 +462,9 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
       var sgn=t2?1:-1;
       fxAn(td,[
         {transform:'translate(-50%,-50%) scale(.3)',opacity:0},
-        {transform:'translate(calc(-50% + '+(sgn*7*u)+'px), calc(-50% - '+(7*u)+'px)) scale(1.15)',opacity:1,offset:.3},
-        {transform:'translate(calc(-50% + '+(sgn*9*u)+'px), calc(-50% + '+(15*u)+'px)) scale(.9)',opacity:0}
+        {transform:'translate(calc(-50% + '+(sgn*11*u)+'px), calc(-50% - '+(4*u)+'px)) scale(1.2) rotate('+(sgn*18)+'deg)',opacity:1,offset:.22},
+        {transform:'translate(calc(-50% + '+(sgn*21*u)+'px), calc(-50% + '+(1*u)+'px)) scale(1) rotate('+(sgn*32)+'deg)',opacity:1,offset:.55},
+        {transform:'translate(calc(-50% + '+(sgn*29*u)+'px), calc(-50% + '+(8*u)+'px)) scale(.7) rotate('+(sgn*45)+'deg)',opacity:0}
       ],{duration:820,delay:70,easing:'cubic-bezier(.3,.6,.4,1)'});
     }
     for(var j=0;j<18;j++){
