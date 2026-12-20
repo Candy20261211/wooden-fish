@@ -125,7 +125,7 @@
   #planetOv.jit{animation:planetJit .7s cubic-bezier(.25,.8,.3,1)}
   #scene[data-t="0"] #mallet{transform:rotate(7deg) scaleX(-1)}
   #planetClip{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;display:none;z-index:4;pointer-events:none;perspective:1600px}
-  #planetLayer{position:absolute;left:34%;top:26.2%;width:32%;height:auto;display:block;pointer-events:none;transform-origin:50% 50%;will-change:transform}
+  #planetLayer{position:absolute;left:34%;top:32%;width:32%;height:auto;display:block;pointer-events:none;transform-origin:50% 50%;will-change:transform}
 
   @keyframes planetLayerAnim{0%{transform:none}16%{transform:scale(1.06,.9) rotate(-6deg)}34%{transform:scale(.96,1.07) rotate(4.5deg)}52%{transform:scale(1.03,.98) rotate(-2.5deg)}70%{transform:scale(.99,1.02) rotate(1.2deg)}86%{transform:scale(1.01,.995)}100%{transform:none}}
   #planetLayer.jit{animation:planetLayerAnim .7s cubic-bezier(.25,.8,.3,1)}
@@ -710,14 +710,13 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     var dt=Math.min(0.05,(t-window.__pLast)/1000); window.__pLast=t;
     if(window.__pAng===undefined) window.__pAng=0;
     if(window.__pSpd===undefined) window.__pSpd=10;
+    if(window.__pPh===undefined) window.__pPh=0;
+    window.__pPh+=window.__pSpd*dt*0.055;
+    window.__pAng=Math.sin(window.__pPh)*26;
     window.__pSpd += (10-window.__pSpd)*Math.min(1,dt*1.6);
     if(cl && cl.style.display!=='none'){
       var bob=Math.sin(t/1000*0.95)*1.1;
-      el.style.transform='translateY('+bob.toFixed(2)+'%)';
-      if(window.__pf===undefined) window.__pf=0;
-      window.__pf=(window.__pf + dt*window.__pSpd*0.9/360*48) % 48;
-      var _pi=Math.floor(window.__pf);
-      if(_pi!==window.__pidx){ window.__pidx=_pi; el.src='./planet_spin/p'+(_pi<9?'0':'')+(_pi+1)+'.png'; }
+      el.style.transform='translateY('+bob.toFixed(2)+'%) rotateY('+window.__pAng.toFixed(2)+'deg)';
     }
     var od=document.getElementById('orbitDots');
     if(od && od.style.display!=='none'){
@@ -746,9 +745,6 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
 })();
 
 (function initOrbit(){ var od=document.getElementById('orbitDots'); if(!od) return; for(var i=0;i<10;i++){ od.appendChild(document.createElement('i')); } })();
-</script>
-<script>
-(function preloadPlanetFrames(){ for(var i=1;i<=48;i++){ var im=new Image(); im.src='./planet_spin/p'+(i<10?'0':'')+i+'.png'; } })();
 </script>
 </body>
 </html>
