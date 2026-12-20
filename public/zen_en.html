@@ -85,9 +85,9 @@
   #btnStrike,#btnTheme{border-radius:999px;animation:none;background:transparent;box-shadow:none;transition:transform .07s ease, filter .07s ease}
   #btnStrike:hover,#btnTheme:hover{filter:brightness(1.14)}
   #btnStrike:active,#btnTheme:active{transform:scale(.98);filter:brightness(.9)}
-  @keyframes strikeBreath{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.03);filter:brightness(1.16)}}
-  #btnStrike{animation:strikeBreath 2.6s ease-in-out infinite}
-  #btnStrike:active{animation:none!important;transform:scale(.96)!important;filter:brightness(.88)!important}
+  @keyframes strikeHi{0%,100%{opacity:0}50%{opacity:.6}}
+  #btnStrike::after{content:"";position:absolute;inset:0;border-radius:999px;background:radial-gradient(circle at 50% 45%, rgba(255,246,214,.55), rgba(255,228,160,.18) 60%, rgba(255,220,150,0) 85%);opacity:0;animation:strikeHi 2.6s ease-in-out infinite;pointer-events:none}
+  #btnStrike:active{transform:scale(.96)!important;filter:brightness(.88)!important}
   #btnTheme{animation:btnBreath 3.4s ease-in-out infinite!important}
   #btnTheme:hover{animation:none!important;box-shadow:0 0 0 1.5px rgba(233,201,143,.34),0 0 14px rgba(233,201,143,.34)}
   #scene[data-t="0"].hit #fishSquash{animation:squash0 .58s cubic-bezier(.2,.85,.25,1)}
@@ -122,8 +122,8 @@
   #planetLayer.jit{animation:planetLayerAnim .7s cubic-bezier(.25,.8,.3,1)}
   .hot{position:absolute;background:transparent;border:0;padding:0;cursor:pointer;border-radius:14px;z-index:25}
   #hitFish{left:22%;top:18%;width:50%;height:46%;border-radius:40%}
-  #btnStrike{left:35%;top:64.5%;width:30%;height:8%}
-  #btnTheme{left:34.8%;top:73.4%;width:30.8%;height:9.3%}
+  #btnStrike{left:35.2%;top:64.9%;width:29.4%;height:6.1%}
+  #btnTheme{left:40.3%;top:73.1%;width:18.9%;height:6.3%}
   :root{--accent:#e9c98f}
   #digitBox{position:absolute;left:43.84%;top:18.3%;width:1.7%;height:3.2%;pointer-events:none;}
   #digitBox img{width:100%;height:100%;display:block;}
