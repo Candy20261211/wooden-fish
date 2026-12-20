@@ -131,7 +131,7 @@
   #stars i{position:absolute;color:#fff;font-style:normal;line-height:1;opacity:.2;text-shadow:0 0 6px rgba(200,225,255,.9);animation:tw 3.2s ease-in-out infinite}
   @keyframes tw{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.95;transform:scale(1.25)}}
 
-  #popDude{position:absolute;left:64%;top:48%;width:6.6%;z-index:20;pointer-events:none;opacity:0;
+  #popDude{position:absolute;left:60%;top:48%;width:12%;z-index:20;pointer-events:none;opacity:0;
     transition:opacity .25s ease, left 1.25s cubic-bezier(.35,.1,.35,1), top .5s ease}
   #popDude.on{opacity:1}
   #popDude.walk img{animation:dudeStep .32s infinite alternate ease-in-out}
@@ -661,10 +661,10 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
   function startPopDude(){
     var d=document.getElementById('popDude'); if(!d) return;
     d.classList.remove('sit','walk','eat');
-    d.style.left='78%'; d.style.top='50%';
+    d.style.left='74%'; d.style.top='50%';
     d.classList.add('on','walk');
     void d.offsetWidth;
-    d.style.left='64%';
+    d.style.left='60%';
     setTimeout(function(){ d.classList.remove('walk'); d.classList.add('sit'); },1260);
     for(var n=0;n<4;n++){
       (function(nn){
