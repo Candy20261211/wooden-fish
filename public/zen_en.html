@@ -85,6 +85,8 @@
   #btnStrike,#btnTheme{border-radius:999px;animation:none;background:transparent;box-shadow:none;transition:transform .07s ease, filter .07s ease}
   #btnStrike:hover,#btnTheme:hover{filter:brightness(1.14)}
   #btnStrike:active,#btnTheme:active{transform:scale(.98);filter:brightness(.9)}
+  #btnTheme{animation:btnBreath 2.8s ease-in-out infinite!important}
+  #btnTheme:hover{animation:none!important;box-shadow:0 0 0 2px rgba(233,201,143,.45),0 0 26px rgba(233,201,143,.5)}
   #scene[data-t="0"].hit #fishSquash{animation:squash0 .58s cubic-bezier(.2,.85,.25,1)}
   #scene[data-t="1"].hit #fishSquash{animation:squash1 .95s cubic-bezier(.25,.8,.3,1)}
   #scene[data-t="2"].hit #fishSquash,#scene[data-t="3"].hit #fishSquash,#scene[data-t="4"].hit #fishSquash{opacity:0!important;animation:none!important}
