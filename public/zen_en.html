@@ -491,7 +491,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
          {transform:'translate(calc(-50% + '+dx2+'px), calc(-50% + '+(dy2+12*u)+'px)) scale(.4)',opacity:0}],
         760+Math.random()*400,Math.random()*60,'cubic-bezier(.15,.65,.3,1)');
     }
-    try{ var ca=new Audio('sfx_coin.mp3'); ca.volume=0.85; ca.play().catch(function(){}); }catch(e){}
+    try{ for(var k=0;k<5;k++){ (function(kk){ setTimeout(function(){ var a=new Audio('sfx_coin.mp3'); a.volume=0.7; a.playbackRate=0.92+Math.random()*0.25; a.play().catch(function(){}); }, kk*35); })(k); } }catch(e){}
 
     if(window.__coins) window.__coins.forEach(function(e){ e.remove(); });
     window.__coins=[];
