@@ -82,7 +82,7 @@
     .chip.tool{font-size:7px!important;padding:2px 5px!important}
   }
   @keyframes btnBreath{0%,100%{box-shadow:0 0 0 1.6px rgba(233,201,143,.14),0 0 8px rgba(233,201,143,.12)}50%{box-shadow:0 0 0 3px rgba(233,201,143,.42),0 0 16px rgba(233,201,143,.36)}}
-  #btnStrike,#btnTheme{border-radius:999px;animation:none;background:transparent;box-shadow:none;transition:transform .07s ease, filter .07s ease}
+  #btnStrike,#btnTheme{border-radius:999px;animation:none;background:transparent;box-shadow:none;transition:transform .07s ease, filter .25s ease}
   #btnStrike::before,#btnTheme::before{content:"";position:absolute;inset:0;border-radius:999px;pointer-events:none;background:linear-gradient(180deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.07) 40%, rgba(0,0,0,0) 58%, rgba(0,0,0,.26) 100%);box-shadow:inset 0 2px 3px rgba(255,255,255,.35), inset 0 -2px 4px rgba(0,0,0,.32)}
   #btnStrike.pressing::before,#btnTheme.pressing::before{background:rgba(0,0,0,.30)!important;box-shadow:inset 0 3px 8px rgba(0,0,0,.65)!important}
   #btnStrike:active::before,#btnTheme:active::before{content:"";position:absolute;inset:0;border-radius:999px;background:rgba(255,255,255,.18);box-shadow:inset 0 3px 7px rgba(0,0,0,.5);pointer-events:none}
