@@ -90,9 +90,9 @@
     box-shadow:inset 0 2px 3px rgba(255,255,255,.35), inset 0 -5px 10px rgba(0,0,0,.45), 0 6px 0 rgba(70,46,16,.85), 0 12px 22px rgba(233,201,143,.35)}
   #btnStrike:active,#btnTheme:active{transform:translateY(4px) scale(.99);
     box-shadow:inset 0 3px 8px rgba(0,0,0,.55), inset 0 -1px 1px rgba(255,255,255,.12), 0 1px 0 rgba(70,46,16,.7), 0 2px 6px rgba(0,0,0,.5)}
-  #scene[data-t="0"].hit #fishSquash{animation:squash0 .46s cubic-bezier(.2,.85,.25,1)}
+  #scene[data-t="0"].hit #fishSquash{animation:squash0 .58s cubic-bezier(.2,.85,.25,1)}
   #scene[data-t="1"].hit #fishSquash{animation:squash1 .62s cubic-bezier(.2,.85,.25,1)}
-  @keyframes squash0{0%{transform:rotate(0deg) scale(1,1)}14%{transform:rotate(-2.2deg) scale(1.05,.92)}36%{transform:rotate(2deg) scale(.985,1.02)}58%{transform:rotate(-1deg) scale(1.004,.997)}100%{transform:rotate(0deg) scale(1,1)}}
+  @keyframes squash0{0%{transform:translate(0,0) rotate(0deg) scale(1,1)}12%{transform:translate(-0.9%,0.6%) rotate(-3.4deg) scale(1.07,.88)}30%{transform:translate(0.8%,-0.5%) rotate(3.2deg) scale(.97,1.05)}48%{transform:translate(-0.5%,0.3%) rotate(-2.2deg) scale(1.03,.98)}66%{transform:translate(0.3%,-.2%) rotate(1.3deg) scale(.995,1.01)}84%{transform:translate(-.15%,.1%) rotate(-.6deg) scale(1,1)}100%{transform:translate(0,0) rotate(0deg) scale(1,1)}}
   @keyframes squash1{0%{transform:scale(1,1) translateY(0)}10%{transform:scale(1.24,.48) translateY(6%)}28%{transform:scale(.88,1.2) translateY(-7%)}44%{transform:scale(1.09,.9) translateY(2%)}60%{transform:scale(.96,1.05) translateY(-2%)}78%{transform:scale(1.02,.98) translateY(0)}100%{transform:scale(1,1) translateY(0)}}
   .fxp{position:absolute;z-index:22;pointer-events:none;line-height:1;text-shadow:0 0 10px rgba(255,220,160,.5);animation:fxUp .85s cubic-bezier(.2,.7,.3,1) forwards}
   @keyframes fxUp{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}16%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.95) rotate(var(--rot));opacity:0}}
