@@ -123,6 +123,26 @@
   #stars{position:absolute;inset:0;pointer-events:none;z-index:2;display:none;overflow:hidden;}
   #stars i{position:absolute;color:#fff;font-style:normal;line-height:1;opacity:.2;text-shadow:0 0 6px rgba(200,225,255,.9);animation:tw 3.2s ease-in-out infinite}
   @keyframes tw{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.95;transform:scale(1.25)}}
+
+  #popDude{position:absolute;left:56%;top:50%;width:5.4%;z-index:20;pointer-events:none;opacity:0;
+    transition:opacity .25s ease, left 1.25s cubic-bezier(.35,.1,.35,1), top .5s ease}
+  #popDude.on{opacity:1}
+  #popDude svg{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+  #popDude .leg{transform-box:fill-box;transform-origin:50% 0%}
+  #popDude.walk .legL{animation:legA .3s infinite alternate ease-in-out}
+  #popDude.walk .legR{animation:legB .3s infinite alternate ease-in-out}
+  @keyframes legA{from{transform:rotate(20deg)}to{transform:rotate(-20deg)}}
+  @keyframes legB{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+  #popDude.sit{top:54%}
+  #popDude.sit .legL{transform:rotate(74deg)}
+  #popDude.sit .legR{transform:rotate(84deg)}
+  #popDude.sit .armR{transform:rotate(-58deg);transform-origin:50% 0%}
+  #popDude .armR{transform-box:fill-box;transform-origin:50% 0%}
+  #popDude.eat .armR{animation:armEat .7s ease-in-out}
+  @keyframes armEat{0%{transform:rotate(-58deg)}40%{transform:rotate(-150deg)}60%{transform:rotate(-150deg)}100%{transform:rotate(-58deg)}}
+  #popDude.eat .headG{animation:headNod .7s ease-in-out}
+  #popDude .headG{transform-box:fill-box;transform-origin:50% 100%}
+  @keyframes headNod{0%{transform:rotate(0)}40%{transform:rotate(-7deg) translateY(2px)}100%{transform:rotate(0)}}
   .hot{position:absolute;background:transparent;border:0;padding:0;cursor:pointer;border-radius:14px;z-index:25}
   #hitFish{left:22%;top:18%;width:50%;height:46%;border-radius:40%}
   #btnStrike{left:35.2%;top:64.9%;width:29.4%;height:5.6%}
@@ -177,6 +197,22 @@
   <div id="popMic"><img id="popMicImg" src="./theme_popcorn.png" alt=""></div>
   <div id="dragonOv"><img id="dragonOvImg" src="./theme_dragon.png" alt=""></div>
   <div id="stars"></div>
+  <div id="popDude"><svg viewBox="0 0 60 84" xmlns="http://www.w3.org/2000/svg">
+    <rect class="leg legL" x="21" y="52" width="7" height="22" rx="3.5" fill="#e9cfae"/>
+    <rect class="leg legR" x="32" y="52" width="7" height="22" rx="3.5" fill="#e9cfae"/>
+    <rect x="16" y="30" width="28" height="27" rx="13" fill="#ffd76e"/>
+    <rect class="armR" x="41" y="33" width="6" height="18" rx="3" fill="#ffe3c2"/>
+    <rect x="13" y="33" width="6" height="18" rx="3" fill="#ffe3c2"/>
+    <g class="headG">
+      <circle cx="30" cy="19" r="15" fill="#ffe9cc"/>
+      <circle cx="24" cy="18" r="2.1" fill="#3a2b1a"/>
+      <circle cx="36" cy="18" r="2.1" fill="#3a2b1a"/>
+      <path d="M26 24 Q30 28 34 24" fill="none" stroke="#8a5a34" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="19" cy="22" r="2.6" fill="#ffb3b3" opacity=".75"/>
+      <circle cx="41" cy="22" r="2.6" fill="#ffb3b3" opacity=".75"/>
+    </g>
+  </svg></div>
+
   <div id="planetOv"><img id="planetOvImg" src="./theme_microplanet.png" alt=""></div>
   <img id="planetLayer" src="./planet_cut.png" alt="">
   <div id="fishSquash"></div>
@@ -365,6 +401,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     tick();
     (function(){ var b=document.getElementById('btnTheme'); if(!b) return; var f=document.createElement('div'); f.className='tflash'; b.appendChild(f); setTimeout(function(){f.remove();},520); })();
     themeIdx=(themeIdx+1)%themes.length;
+    var _pd=document.getElementById('popDude'); if(_pd){ _pd.classList.remove('on','walk','sit','eat'); }
     if(window.__coins){ window.__coins.forEach(function(e){e.remove();}); window.__coins=[]; }
     document.getElementById('scene').setAttribute('data-t',themeIdx);
     var _st=document.getElementById('stars'); if(_st) _st.style.display=(themeIdx===3?'block':'none');
@@ -578,7 +615,19 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
       fxAn(st,kf,{duration:900+Math.random()*250,delay:j*35,easing:'linear'});
     }
   }
-  function fxPopcorn(){}
+  function fxPopcorn(){
+    var d=document.getElementById('popDude'); if(!d) return;
+    d.classList.remove('sit','walk','eat');
+    d.style.left='56%'; d.style.top='50%';
+    d.classList.add('on','walk');
+    void d.offsetWidth;
+    d.style.left='44%';
+    setTimeout(function(){ d.classList.remove('walk'); d.classList.add('sit'); },1260);
+    var t1=setTimeout(function(){ d.classList.remove('eat'); void d.offsetWidth; d.classList.add('eat'); },1600);
+    var t2=setTimeout(function(){ d.classList.remove('eat'); void d.offsetWidth; d.classList.add('eat'); },2450);
+    var t3=setTimeout(function(){ d.classList.remove('eat'); void d.offsetWidth; d.classList.add('eat'); },3300);
+    var t4=setTimeout(function(){ d.classList.remove('on','sit','eat'); },4400);
+  }
   function fxTheme(){
     if(themeIdx===0) fxZen();
     else if(themeIdx===1) fxMushroom();
