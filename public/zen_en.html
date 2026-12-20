@@ -635,7 +635,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     }
   }
   function fxPlanet(){
-    var r=scene.getBoundingClientRect(), u=r.width/100, cx=(window._px!=null?window._px:46), cy=(window._py!=null?window._py:41);
+    var r=scene.getBoundingClientRect(), u=r.width/100, cx=46, cy=41;
     fxPuffRing(cx,cy,15,'rgba(150,220,255,.95)',600,0);
     fxPuffRing(cx,cy,21,'rgba(120,190,255,.55)',760,80);
     for(var i=0;i<20;i++){
