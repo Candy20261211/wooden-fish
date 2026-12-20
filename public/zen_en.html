@@ -208,7 +208,7 @@
   <div id="stars"></div>
   <div id="mist"></div>
   <div id="clouds"></div>
-  <div id="popDude"><img id="popDudeImg" src="./popdude.png" alt=""></div>
+  
 
   <div id="planetOv"><img id="planetOvImg" src="./theme_microplanet.png" alt=""></div>
   <img id="planetLayer" src="./planet_cut.png" alt="">
@@ -642,7 +642,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
         {transform:'translate(calc(-50% + '+dx+'px), calc(-50% + '+dy+'px)) scale(1) rotate('+rrot+'deg)',opacity:1}
       ],{duration:900+i*70,delay:i*60,easing:'cubic-bezier(.3,.7,.4,1)',fill:'forwards'});
     }
-    setTimeout(function(){ startPopDude(); }, 1000);
+
   }
   function startPopDude(){
     var d=document.getElementById('popDude'); if(!d) return;
