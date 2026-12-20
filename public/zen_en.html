@@ -711,7 +711,9 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     var dt=Math.min(0.05,(t-window.__pLast)/1000); window.__pLast=t;
     if(window.__pAng===undefined) window.__pAng=0;
     if(window.__pSpd===undefined) window.__pSpd=10;
-    window.__pAng=(window.__pAng+window.__pSpd*dt)%360;
+    if(window.__pPh===undefined) window.__pPh=0;
+    window.__pPh+=window.__pSpd*dt*0.055;
+    window.__pAng=Math.sin(window.__pPh)*26;
     window.__pSpd += (10-window.__pSpd)*Math.min(1,dt*1.6);
     if(cl && cl.style.display!=='none'){
       var bob=Math.sin(t/1000*0.95)*1.1;
