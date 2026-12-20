@@ -93,7 +93,7 @@
   #scene[data-t="0"].hit #fishSquash{animation:squash0 .58s cubic-bezier(.2,.85,.25,1)}
   #scene[data-t="1"].hit #fishSquash{animation:squash1 .95s cubic-bezier(.25,.8,.3,1)}
   @keyframes squash0{0%{transform:translate(0,0) rotate(0deg) scale(1,1)}12%{transform:translate(-0.9%,0.6%) rotate(-3.4deg) scale(1.07,.88)}30%{transform:translate(0.8%,-0.5%) rotate(3.2deg) scale(.97,1.05)}48%{transform:translate(-0.5%,0.3%) rotate(-2.2deg) scale(1.03,.98)}66%{transform:translate(0.3%,-.2%) rotate(1.3deg) scale(.995,1.01)}84%{transform:translate(-.15%,.1%) rotate(-.6deg) scale(1,1)}100%{transform:translate(0,0) rotate(0deg) scale(1,1)}}
-  @keyframes squash1{0%{transform:scale(1,1) translateY(0)}8%{transform:scale(1.22,.5) translateY(6%)}20%{transform:scale(.9,1.18) translateY(-6%)}32%{transform:scale(1.08,.92) translateY(2%)}44%{transform:scale(.95,1.06) translateY(-2%)}56%{transform:scale(1.03,.97) translateY(.6%)}68%{transform:scale(.985,1.02) translateY(-.8%)}80%{transform:scale(1.012,.99) translateY(.2%)}90%{transform:scale(.995,1.004) translateY(0)}100%{transform:scale(1,1) translateY(0)}}
+  @keyframes squash1{0%{transform:scale(1,1)}10%{transform:scale(1.10,.72)}26%{transform:scale(.95,1.10)}42%{transform:scale(1.05,.93)}58%{transform:scale(.98,1.04)}72%{transform:scale(1.015,.985)}86%{transform:scale(.995,1.005)}100%{transform:scale(1,1)}}
   .fxp{position:absolute;z-index:22;pointer-events:none;line-height:1;text-shadow:0 0 10px rgba(255,220,160,.5);animation:fxUp .85s cubic-bezier(.2,.7,.3,1) forwards}
   @keyframes fxUp{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}16%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.95) rotate(var(--rot));opacity:0}}
   @keyframes sceneShake{0%{transform:translate(0,0) rotate(0deg)}18%{transform:translate(-0.5%,0.4%) rotate(-.3deg)}36%{transform:translate(0.45%,-0.35%) rotate(.26deg)}54%{transform:translate(-0.3%,0.25%) rotate(-.16deg)}72%{transform:translate(.18%,-.12%) rotate(.1deg)}100%{transform:translate(0,0) rotate(0deg)}}
@@ -357,14 +357,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     var _h=document.getElementById('hint'); if(_h) _h.style.display=(themeIdx===0?'block':'none');
     var name=themes[themeIdx];
     var _bgEl=document.querySelector('#scene>.bg'); _bgEl.style.transition='opacity .28s ease, transform .35s ease'; _bgEl.style.opacity=0; _bgEl.style.transform='scale(1.03)'; setTimeout(function(){ _bgEl.src=themeImgs[themeIdx]; _bgEl.style.opacity=1; _bgEl.style.transform='none'; },200);
-    var _fs=document.getElementById('fishSquash');
-    var _fc=[[46,40],[48,40],[45,36],[49,41],[37,45]][themeIdx]||[46,40];
-    _fs.style.backgroundImage='url('+themeImgs[themeIdx]+')';
-    _fs.style.backgroundSize='100% 100%'; _fs.style.backgroundPosition='0 0';
-    var _mg='radial-gradient(circle at '+_fc[0]+'% '+_fc[1]+'%, rgba(0,0,0,1) 0 20%, rgba(0,0,0,0) 38%)';
-    _fs.style.webkitMaskImage=_mg; _fs.style.maskImage=_mg;
-    _fs.style.transformOrigin=_fc[0]+'% '+_fc[1]+'%';
-    _fs.style.left='0'; _fs.style.top='0'; _fs.style.width='100%'; _fs.style.height='100%'; _fs.style.borderRadius='0';
+    document.getElementById('fishSquash').style.backgroundImage='url('+themeImgs[themeIdx]+')';
     var _pm=document.getElementById('popMic'); if(_pm){ _pm.style.display=(themeIdx===4?'block':'none'); document.getElementById('popMicImg').src=themeImgs[themeIdx]; }
     document.getElementById('fishSquash').style.display='';
     document.getElementById('malletImg').src=malletImgs[themeIdx]||malletImgs[0];
@@ -638,6 +631,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     scene.classList.remove('hit');
     void scene.offsetWidth;
     scene.classList.add('hit');
+    clearTimeout(window.__hitT); window.__hitT=setTimeout(function(){ scene.classList.remove('hit'); }, 1150);
     scene.classList.remove('shake'); void scene.offsetWidth; scene.classList.add('shake');
     try{ document.querySelectorAll('#scene>.bg,#fishSquash').forEach(function(el){ el.getAnimations().forEach(function(a){ try{ a.currentTime=0; a.play(); }catch(e){} }); }); }catch(e){}
     (function(){ var f=document.createElement('div'); f.className='impactFlash'; var u=scene.getBoundingClientRect().width/100; f.style.left=(window._px||46)+'%'; f.style.top=(window._py||42)+'%'; f.style.width=(30*u)+'px'; f.style.height=(30*u)+'px'; scene.appendChild(f);
