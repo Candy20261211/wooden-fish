@@ -125,7 +125,11 @@
   #planetOv.jit{animation:planetJit .7s cubic-bezier(.25,.8,.3,1)}
   #scene[data-t="0"] #mallet{transform:rotate(7deg) scaleX(-1)}
   #planetClip{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;display:none;z-index:4;pointer-events:none}
-  #planetLayer{position:absolute;left:38%;top:23.3%;width:24%;height:auto;display:block;pointer-events:none;transform-origin:50% 50%;will-change:transform}
+  #planetLayer{position:absolute;left:41%;top:31%;width:18%;aspect-ratio:1/1;display:block;pointer-events:none;transform-origin:50% 50%;border-radius:50%;overflow:hidden;background:#0b1226}
+  #planetTex{position:absolute;left:0;top:0;width:200%;height:100%;background:url(./planet_tex2.png) 0 0/100% 100% no-repeat;animation:planetRoll 30s linear infinite;will-change:transform}
+  @keyframes planetRoll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  #planetShade{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 30% 26%, rgba(255,255,255,.42), rgba(255,255,255,.10) 26%, rgba(255,255,255,0) 46%),radial-gradient(circle at 72% 76%, rgba(0,4,12,.86), rgba(0,4,12,.45) 42%, rgba(0,4,12,0) 68%),linear-gradient(125deg, rgba(255,255,255,.06) 30%, rgba(0,0,0,.42) 88%);box-shadow:inset 0 0 34px 12px rgba(0,2,10,.85), inset 10px 10px 26px rgba(190,255,235,.16), 0 0 30px rgba(110,235,210,.28)}
+
   @keyframes planetLayerAnim{0%{transform:none}16%{transform:scale(1.06,.9) rotate(-6deg)}34%{transform:scale(.96,1.07) rotate(4.5deg)}52%{transform:scale(1.03,.98) rotate(-2.5deg)}70%{transform:scale(.99,1.02) rotate(1.2deg)}86%{transform:scale(1.01,.995)}100%{transform:none}}
   #planetLayer.jit{animation:planetLayerAnim .7s cubic-bezier(.25,.8,.3,1)}
   #stars{position:absolute;inset:0;pointer-events:none;z-index:2;display:none;overflow:hidden;}
@@ -204,7 +208,7 @@
   
 
   <div id="planetOv"><img id="planetOvImg" src="./theme_microplanet.png" alt=""></div>
-  <div id="planetClip"><img id="planetLayer" src="./planet_cut2.png" alt=""></div>
+  <div id="planetClip"><div id="planetLayer"><div id="planetTex"></div><div id="planetShade"></div></div></div>
   <div id="fishSquash"></div>
   <div id="mallet"><img id="malletImg" src="./mallet_sprite2.png" alt=""></div>
   <div id="digitBox"><img src="./zero_patch.png" alt=""><span id="merit">0</span></div>
@@ -699,17 +703,17 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
 
 (function planetAnim(){
   var el=document.getElementById('planetLayer'); var cl=document.getElementById('planetClip');
+  var tex=document.getElementById('planetTex');
   if(el){
     var t=performance.now();
     if(!window.__pLast) window.__pLast=t;
     var dt=Math.min(0.05,(t-window.__pLast)/1000); window.__pLast=t;
-    if(window.__pAng===undefined) window.__pAng=0;
-    if(window.__pSpd===undefined) window.__pSpd=10;
-    window.__pAng=(window.__pAng+window.__pSpd*dt)%360;
-    window.__pSpd += (10-window.__pSpd)*Math.min(1,dt*1.6);
+    if(window.__pSpd===undefined) window.__pSpd=14;
+    window.__pSpd += (14-window.__pSpd)*Math.min(1,dt*1.5);
     if(cl && cl.style.display!=='none'){
       var bob=Math.sin(t/1000*0.95)*1.1;
-      el.style.transform='translateY('+bob.toFixed(2)+'%) rotate('+window.__pAng.toFixed(2)+'deg)';
+      el.style.transform='translateY('+bob.toFixed(2)+'%)';
+      if(tex) tex.style.animationDuration=(360/Math.max(6,window.__pSpd)).toFixed(2)+'s';
     }
   }
   requestAnimationFrame(planetAnim);
