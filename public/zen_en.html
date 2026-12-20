@@ -150,6 +150,9 @@
   #mist{position:absolute;inset:0;pointer-events:none;z-index:1;display:none;overflow:hidden}
   #mist i{position:absolute;border-radius:50%;filter:blur(22px);opacity:.22;background:radial-gradient(circle at 50% 50%, rgba(240,244,255,.98), rgba(200,214,245,.5) 55%, rgba(190,208,240,0) 76%);animation:mistDrift linear infinite}
   @keyframes mistDrift{0%{transform:translate(0,0) scale(.55);opacity:0}18%{opacity:.42}55%{transform:translate(var(--mx),var(--my)) scale(1.1);opacity:.26}100%{transform:translate(calc(var(--mx)*1.9),calc(var(--my)*1.9)) scale(1.6);opacity:0}}
+  #clouds{position:absolute;left:35%;top:27%;width:28%;height:28%;border-radius:50%;overflow:hidden;pointer-events:none;z-index:5;display:none;-webkit-mask-image:radial-gradient(circle at 50% 50%, rgba(0,0,0,1) 62%, rgba(0,0,0,0) 98%);mask-image:radial-gradient(circle at 50% 50%, rgba(0,0,0,1) 62%, rgba(0,0,0,0) 98%)}
+  #clouds i{position:absolute;border-radius:50%;filter:blur(4px);opacity:.5;background:radial-gradient(ellipse at 50% 50%, rgba(255,255,255,.85), rgba(240,246,255,.45) 55%, rgba(255,255,255,0) 78%);animation:cloudMove linear infinite}
+  @keyframes cloudMove{0%{transform:translateX(0)}100%{transform:translateX(var(--cx))}}
   .hot{position:absolute;background:transparent;border:0;padding:0;cursor:pointer;border-radius:14px;z-index:25}
   #hitFish{left:22%;top:18%;width:50%;height:46%;border-radius:40%}
   #btnStrike{left:35.2%;top:64.9%;width:29.4%;height:5.6%}
@@ -205,6 +208,7 @@
   <div id="dragonOv"><img id="dragonOvImg" src="./theme_dragon.png" alt=""></div>
   <div id="stars"></div>
   <div id="mist"></div>
+  <div id="clouds"></div>
   <div id="popDude"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="gSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe6c8"/><stop offset="1" stop-color="#e8bd94"/></linearGradient>
@@ -419,6 +423,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     await streamCard(prompt,'Merit Card');
   }
 
+  (function(){ var cs=document.getElementById('clouds'); if(!cs) return; var pts=[[-20,22,46,14],[-55,40,34,11],[-10,52,40,12],[-70,64,30,10],[20,30,30,10]]; for(var i=0;i<pts.length;i++){ var d=document.createElement('i'); var start=pts[i][0]; d.style.cssText='left:'+start+'%;top:'+pts[i][1]+'%;width:'+pts[i][2]+'%;height:'+pts[i][3]+'%;--cx:'+(165+Math.random()*30)+'%;animation-duration:'+(14+Math.random()*12).toFixed(1)+'s;animation-delay:'+(-Math.random()*14).toFixed(1)+'s'; cs.appendChild(d); } })();
   (function(){ var ms=document.getElementById('mist'); if(!ms) return; var spots=[[44,56],[50,58],[56,57],[40,60],[60,60],[48,62]]; for(var i=0;i<spots.length;i++){ var d=document.createElement('i'); var dir=(i%2?1:-1); var w=(14+Math.random()*8).toFixed(1); d.style.cssText='left:'+spots[i][0]+'%;top:'+spots[i][1]+'%;width:'+w+'%;height:'+(w*0.36).toFixed(1)+'%;animation-duration:'+(6+Math.random()*5).toFixed(1)+'s;animation-delay:'+(-Math.random()*8).toFixed(1)+'s;--mx:'+(dir*(120+Math.random()*80))+'%;--my:'+(8+Math.random()*14)+'%'; ms.appendChild(d); } })();
   (function(){ var st=document.getElementById('stars'); if(!st) return; var pts=[[4,14],[12,30],[20,9],[27,44],[6,52],[78,12],[90,26],[96,44],[75,34],[88,50]]; var gl=['✦']; for(var i=0;i<pts.length;i++){ var d=document.createElement('i'); var sz=(0.5+Math.random()*0.45).toFixed(2); d.textContent=gl[i%gl.length]; d.style.cssText='left:'+pts[i][0]+'%;top:'+pts[i][1]+'%;font-size:'+sz+'vw;animation-delay:'+(-Math.random()*3.2)+'s;animation-duration:'+(1.5+Math.random()*4.8).toFixed(2)+'s'; st.appendChild(d); }
     var ypts=[[3,36],[10,18],[18,50],[29,22],[80,40],[86,18],[94,32],[72,52]];
@@ -430,7 +435,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     var _pd=document.getElementById('popDude'); if(_pd){ _pd.classList.remove('on','walk','sit','eat'); }
     if(window.__coins){ window.__coins.forEach(function(e){e.remove();}); window.__coins=[]; }
     document.getElementById('scene').setAttribute('data-t',themeIdx);
-    var _st=document.getElementById('stars'); if(_st) _st.style.display=(themeIdx===3?'block':'none'); var _ms=document.getElementById('mist'); if(_ms) _ms.style.display=(themeIdx===3?'block':'none');
+    var _st=document.getElementById('stars'); if(_st) _st.style.display=(themeIdx===3?'block':'none'); var _ms=document.getElementById('mist'); if(_ms) _ms.style.display=(themeIdx===3?'block':'none'); var _cl=document.getElementById('clouds'); if(_cl) _cl.style.display=(themeIdx===3?'block':'none');
     var _h=document.getElementById('hint'); if(_h) _h.style.display=(themeIdx===0?'block':'none');
     var name=themes[themeIdx];
     var _bgEl=document.querySelector('#scene>.bg'); _bgEl.style.transition='opacity .28s ease, transform .35s ease'; _bgEl.style.opacity=0; _bgEl.style.transform='scale(1.03)'; setTimeout(function(){ _bgEl.src=themeImgs[themeIdx]; _bgEl.style.opacity=1; _bgEl.style.transform='none'; },200);
