@@ -124,7 +124,6 @@
   @keyframes planetJit{0%{transform:none}22%{transform:rotate(-.7deg)}46%{transform:rotate(.55deg)}70%{transform:rotate(-.3deg)}88%{transform:rotate(.12deg)}100%{transform:none}}
   #planetOv.jit{animation:planetJit .7s cubic-bezier(.25,.8,.3,1)}
   #scene[data-t="0"] #mallet{transform:rotate(7deg) scaleX(-1)}
-  #planetFeather{position:absolute;left:24%;top:15%;width:42%;height:50%;display:none;z-index:3;pointer-events:none;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);-webkit-mask-image:radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 46%, rgba(0,0,0,1) 62%, rgba(0,0,0,1) 80%, rgba(0,0,0,0) 96%);mask-image:radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 46%, rgba(0,0,0,1) 62%, rgba(0,0,0,1) 80%, rgba(0,0,0,0) 96%)}
   #planetClip{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;display:none;z-index:4;pointer-events:none}
   #planetLayer{position:absolute;left:36%;top:26.15%;width:28%;height:auto;display:block;pointer-events:none;transform-origin:50% 50%;will-change:transform}
   @keyframes planetLayerAnim{0%{transform:none}16%{transform:scale(1.06,.9) rotate(-6deg)}34%{transform:scale(.96,1.07) rotate(4.5deg)}52%{transform:scale(1.03,.98) rotate(-2.5deg)}70%{transform:scale(.99,1.02) rotate(1.2deg)}86%{transform:scale(1.01,.995)}100%{transform:none}}
@@ -205,7 +204,6 @@
   
 
   <div id="planetOv"><img id="planetOvImg" src="./theme_microplanet.png" alt=""></div>
-  <div id="planetFeather"></div>
   <div id="planetClip"><img id="planetLayer" src="./planet_cut.png" alt=""></div>
   <div id="fishSquash"></div>
   <div id="mallet"><img id="malletImg" src="./mallet_sprite2.png" alt=""></div>
@@ -375,7 +373,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
   }
   var malletFx=['none','saturate(1.3) hue-rotate(-20deg)','sepia(.3) saturate(1.5) hue-rotate(-30deg)','contrast(1.3) saturate(1.4)','saturate(1.1) hue-rotate(180deg)'];
   var malletImgs=['./mallet_sprite2.png','./mallet_mushroom_t.png','./mallet_dragon_t.png','./mallet_microplanet_t.png','./mallet_popcorn_t.png'];
-  var themeImgs=['./zen_en_2k.png','./theme_mushroom.png','./theme_dragon.png','./microplanet_bg.png','./theme_popcorn3.png'];
+  var themeImgs=['./zen_en_2k.png','./theme_mushroom.png','./theme_dragon.png','./microplanet_bg3.png','./theme_popcorn3.png'];
   var planetLayerSrc='./planet_cut.png';
   var themes=['Default Zen','Mushroom','Dragon','Micro Planet','Popcorn Microwave'];
   var themeIdx=0; document.getElementById('scene').setAttribute('data-t',0);
@@ -410,7 +408,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     var _pm=document.getElementById('popMic'); if(_pm){ _pm.style.display='none'; document.getElementById('popMicImg').src=themeImgs[themeIdx]; }
     var _dr=document.getElementById('dragonOv'); if(_dr){ _dr.style.display='none'; document.getElementById('dragonOvImg').src=themeImgs[themeIdx]; }
     var _pl=document.getElementById('planetOv'); if(_pl){ _pl.style.display='none'; }
-    var _pll=document.getElementById('planetClip'); if(_pll){ _pll.style.display=(themeIdx===3?'block':'none'); } var _pf=document.getElementById('planetFeather'); if(_pf){ _pf.style.display=(themeIdx===3?'block':'none'); }
+    var _pll=document.getElementById('planetClip'); if(_pll){ _pll.style.display=(themeIdx===3?'block':'none'); }
     document.getElementById('fishSquash').style.display='';
     document.getElementById('malletImg').src=malletImgs[themeIdx]||malletImgs[0];
     document.getElementById('malletImg').style.filter=(themeIdx===0?('drop-shadow(3px 6px 5px rgba(0,0,0,.55)) '+(malletFx[themeIdx]||'none')):'none');
