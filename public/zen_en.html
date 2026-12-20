@@ -503,8 +503,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
       var ca=(-160+c*40+Math.random()*22)*Math.PI/180;
       var cd=(14+Math.random()*10)*u;
       var cdx=Math.cos(ca)*cd, cdy=Math.sin(ca)*cd;
-      var txp=5+Math.random()*90;
-      var lx=(txp/100*r.width)-(cx/100*r.width);
+      var lx=cdx;
       var ly=landY+(Math.random()*8-6)*u;
       var lx2=lx;
       var dur=780+Math.random()*220;
