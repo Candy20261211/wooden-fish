@@ -499,9 +499,10 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
       var cdx=Math.cos(ca)*cd, cdy=Math.sin(ca)*cd;
       fxAn(coin,[
         {transform:'translate(-50%,-50%) scale(.2) rotateY(0deg)'},
-        {transform:'translate(calc(-50% + '+cdx+'px), calc(-50% + '+cdy+'px)) scale(1.1) rotateY(360deg)',offset:.42},
-        {transform:'translate(calc(-50% + '+(cdx*1.2)+'px), calc(-50% + '+(cdy*1.05)+'px)) scale(.25) rotateY(720deg)',opacity:0}
-      ],{duration:800+Math.random()*200,delay:c*45,easing:'cubic-bezier(.2,.6,.35,1)'});
+        {transform:'translate(calc(-50% + '+cdx+'px), calc(-50% + '+cdy+'px)) scale(1.1) rotateY(360deg)',offset:.28},
+        {transform:'translate(calc(-50% + '+(cdx*1.08)+'px), calc(-50% + '+(cdy*1.06)+'px)) scale(1.05) rotateY(450deg)',opacity:1,offset:.72},
+        {transform:'translate(calc(-50% + '+(cdx*1.22)+'px), calc(-50% + '+(cdy*1.14)+'px)) scale(.25) rotateY(720deg)',opacity:0}
+      ],{duration:1600+Math.random()*300,delay:c*55,easing:'cubic-bezier(.2,.6,.35,1)'});
     }
   }
   function fxPlanet(){
