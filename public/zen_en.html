@@ -212,6 +212,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
       if(actx.state==='suspended'){ try{actx.resume();}catch(e){} }
       var t=actx.currentTime;
       if(themeIdx===4){ for(var k=0;k<3;k++){ (function(kk){ var dur=0.03+Math.random()*0.03; var bf=actx.createBuffer(1,Math.floor(actx.sampleRate*dur),actx.sampleRate); var dd=bf.getChannelData(0); for(var i=0;i<dd.length;i++){dd[i]=(Math.random()*2-1)*Math.pow(1-i/dd.length,2);} var src=actx.createBufferSource(); src.buffer=bf; var bp=actx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=900+Math.random()*1400; bp.Q.value=1.2; var gg=actx.createGain(); gg.gain.value=0.25; src.connect(bp); bp.connect(gg); gg.connect(actx.destination); src.start(t+kk*0.05); })(k); } return; }
+      if(themeIdx!==0)(function(){ var o=actx.createOscillator(), g=actx.createGain(); o.type='sine'; o.frequency.setValueAtTime(115,t); o.frequency.exponentialRampToValueAtTime(42,t+0.13); g.gain.setValueAtTime(0.55,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.2); o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+0.22); })();
       if(themeIdx===0){
         var a=new Audio('sfx_mokugyo.mp3'); a.play().catch(function(){});
         return;
