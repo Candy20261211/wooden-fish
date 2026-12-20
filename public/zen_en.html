@@ -138,6 +138,8 @@
   #popDude.walk img{animation:dudeStep .30s infinite alternate ease-in-out}
   @keyframes dudeStep{from{transform:rotate(-3.5deg) translateY(0)}to{transform:rotate(3.5deg) translateY(-3%)}}
   #popDude.sit{top:48%;width:11%}
+  #popDude.sitdown img{animation:squatDown .42s ease-in-out}
+  @keyframes squatDown{0%{transform:scaleY(1)}45%{transform:scaleY(.86) scaleX(1.06)}100%{transform:scaleY(1)}}
   #popDude.eat img{animation:dudeEat .72s ease-in-out}
   @keyframes dudeEat{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3%) rotate(-3deg)}45%{transform:translateY(0) rotate(1.5deg)}70%{transform:translateY(-2.5%) rotate(-2deg)}100%{transform:translateY(0) rotate(0)}}
   .popk{background:url('./pop.png') center/contain no-repeat;border-radius:0;box-shadow:none}
@@ -402,7 +404,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     document.querySelectorAll('.tflash,.impactFlash').forEach(function(e){e.remove();});
     var _sc=document.getElementById('scene'); if(_sc) _sc.classList.remove('hit');
     themeIdx=(themeIdx+1)%themes.length;
-    var _pd=document.getElementById('popDude'); if(_pd){ _pd.classList.remove('on','walk','sit','eat'); }
+    var _pd=document.getElementById('popDude'); if(_pd){ _pd.classList.remove('on','walk','sit','eat','sitdown'); }
     if(window.__coins){ window.__coins.forEach(function(e){e.remove();}); window.__coins=[]; }
     document.getElementById('scene').setAttribute('data-t',themeIdx);
     var _st=document.getElementById('stars'); if(_st) _st.style.display=(themeIdx===3?'block':'none'); var _ms=document.getElementById('mist'); if(_ms) _ms.style.display=(themeIdx===3?'block':'none'); var _cl=document.getElementById('clouds'); if(_cl) _cl.style.display=(themeIdx===3?'block':'none');
@@ -650,7 +652,8 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     d.classList.add('on','walk');
     void d.offsetWidth;
     d.style.left='60%';
-    setTimeout(function(){ d.classList.remove('walk'); if(im) im.src='./popdude_sit.png'; d.classList.add('sit'); },1260);
+    setTimeout(function(){ d.classList.remove('walk'); d.classList.add('sitdown'); },1260);
+    setTimeout(function(){ d.classList.remove('sitdown'); if(im) im.src='./popdude_sit.png'; d.classList.add('sit'); },1680);
     for(var n=0;n<4;n++){
       (function(nn){
         setTimeout(function(){
