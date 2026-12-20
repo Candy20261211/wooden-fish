@@ -492,11 +492,6 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     var r=scene.getBoundingClientRect(), u=r.width/100, cx=46, cy=41;
     fxPuffRing(cx,cy,15,'rgba(150,220,255,.95)',600,0);
     fxPuffRing(cx,cy,21,'rgba(120,190,255,.55)',760,80);
-    var tg=document.createElement('div'); tg.className='fx tongue';
-    tg.style.cssText='left:56%;top:45%;width:'+(5.2*u)+'px;height:'+(13*u)+'px;border-radius:42% 42% 50% 50% / 14% 14% 86% 86%;background:linear-gradient(180deg,#c23a55,#e8546f 35%,#ff8fa3 72%,#ffb3c1);box-shadow:inset 0 -6px 10px rgba(160,20,50,.35), 0 0 12px rgba(255,110,140,.45);transform-origin:50% 0%;animation:tongueDrop 1.25s ease-in-out forwards';
-    tg.innerHTML='<div style="position:absolute;left:44%;top:12%;width:12%;height:66%;border-radius:999px;background:linear-gradient(180deg,rgba(120,10,40,0),rgba(120,10,40,.45) 30%,rgba(120,10,40,.4) 75%,rgba(120,10,40,0))"></div>';
-    fxLayer.appendChild(tg);
-    setTimeout(function(){ if(tg.parentNode) tg.remove(); }, 1350);
     for(var i=0;i<20;i++){
       var dx=-(8+Math.random()*20)*u, dy0=-(6+Math.random()*14)*u;
       var sz=(1.4+Math.random()*2.2)*u;
