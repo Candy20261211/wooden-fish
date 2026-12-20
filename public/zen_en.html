@@ -159,7 +159,7 @@
   @keyframes headNod{0%{transform:rotate(0)}40%{transform:rotate(-7deg) translateY(2px)}100%{transform:rotate(0)}}
   .popk{background:url('./pop.png') center/contain no-repeat;border-radius:0;box-shadow:none}
   .popk::before,.popk::after{display:none}
-  #mist{position:absolute;inset:0;pointer-events:none;z-index:1;display:none;overflow:hidden}
+  #mist{position:absolute;left:0;top:0;width:100%;height:62%;pointer-events:none;z-index:1;display:none;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 55%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,#000 55%,rgba(0,0,0,0) 100%)}
   #mist i{position:absolute;border-radius:50%;filter:blur(26px);opacity:0;background:radial-gradient(ellipse at 50% 50%, rgba(226,234,255,.9), rgba(176,198,240,.4) 55%, rgba(150,180,230,0) 78%);animation:mistDrift linear infinite}
   @keyframes mistDrift{0%{transform:translateX(-22%) scale(.9);opacity:0}25%{opacity:.55}50%{transform:translateX(0) scale(1.06);opacity:.45}75%{opacity:.55}100%{transform:translateX(22%) scale(.95);opacity:0}}
   #clouds{position:absolute;left:35%;top:27%;width:28%;height:28%;border-radius:50%;overflow:hidden;pointer-events:none;z-index:5;display:none;-webkit-mask-image:radial-gradient(circle at 50% 50%, rgba(0,0,0,1) 62%, rgba(0,0,0,0) 98%);mask-image:radial-gradient(circle at 50% 50%, rgba(0,0,0,1) 62%, rgba(0,0,0,0) 98%)}
@@ -223,7 +223,7 @@
   <div id="stars"></div>
   <div id="mist"></div>
   <div id="clouds"></div>
-  <div id="popDude"><img id="popDudeImg" src="./popdude.png" alt=""></div></div>
+  <div id="popDude"><img id="popDudeImg" src="./popdude.png" alt=""></div>
 
   <div id="planetOv"><img id="planetOvImg" src="./theme_microplanet.png" alt=""></div>
   <img id="planetLayer" src="./planet_cut.png" alt="">
