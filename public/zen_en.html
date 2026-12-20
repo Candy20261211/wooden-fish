@@ -201,6 +201,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
       o.frequency.exponentialRampToValueAtTime([140,110,180,90,300][themeIdx]||140,t+0.12);
       g.gain.setValueAtTime(0.45,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.25);
       o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+0.26);
+      if(themeIdx===2) return;
       var o2=actx.createOscillator(), g2=actx.createGain();
       o2.type='sine'; o2.frequency.setValueAtTime([920,600,1400,420,3200][themeIdx]||920,t);
       g2.gain.setValueAtTime(0.12,t); g2.gain.exponentialRampToValueAtTime(0.001,t+0.35);
