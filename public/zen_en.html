@@ -492,16 +492,18 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     fxPuffRing(cx,cy,15,'rgba(150,220,255,.95)',600,0);
     fxPuffRing(cx,cy,21,'rgba(120,190,255,.55)',760,80);
     var tg=document.createElement('div'); tg.className='fx';
-    tg.style.cssText='left:36%;top:44%;width:'+(11*u)+'px;height:'+(3.6*u)+'px;border-radius:48% 16% 16% 48% / 50% 46% 46% 50%;background:linear-gradient(180deg,#ff9db0,#e94a6b 60%,#c22e52);box-shadow:inset 0 -2px 3px rgba(110,10,35,.45),0 0 10px rgba(255,110,140,.55);transform-origin:100% 50%;transform:translate(0,-50%) scaleX(0);opacity:0';
+    tg.style.cssText='left:36%;top:44%;width:'+(11*u)+'px;height:'+(3.6*u)+'px;border-radius:48% 16% 16% 48% / 50% 46% 46% 50%;background:linear-gradient(180deg,#ff9db0,#e94a6b 60%,#c22e52);box-shadow:0 0 10px rgba(255,120,150,.7);transform-origin:4% 50%';
     tg.innerHTML='<div style="position:absolute;left:18%;top:42%;width:56%;height:16%;border-radius:999px;background:rgba(120,20,45,.45)"></div>';
     fxLayer.appendChild(tg);
     fxAn(tg,[
-      {transform:'translate(0,-50%) scaleX(0) rotate(0deg)',opacity:0},
-      {transform:'translate(-'+(4*u)+'px,-50%) scaleX(1.08) rotate(-5deg)',opacity:1,offset:.22},
-      {transform:'translate(-'+(5*u)+'px,-50%) scaleX(1.05) rotate(4deg)',opacity:1,offset:.45},
-      {transform:'translate(-'+(4*u)+'px,-50%) scaleX(1.02) rotate(-3deg)',opacity:1,offset:.64},
-      {transform:'translate(0,-50%) scaleX(.08) rotate(0deg)',opacity:.2}
-    ],{duration:760,easing:'cubic-bezier(.25,.8,.3,1)'});
+      {transform:'rotate(85deg) scaleX(.08)',opacity:1},
+      {transform:'rotate(122deg) scaleX(1.06)',opacity:1,offset:.2},
+      {transform:'rotate(90deg) scaleX(1.0)',opacity:1,offset:.38},
+      {transform:'rotate(118deg) scaleX(1.03)',opacity:1,offset:.56},
+      {transform:'rotate(96deg) scaleX(.97)',opacity:1,offset:.74},
+      {transform:'rotate(112deg) scaleX(.5)',opacity:1,offset:.9},
+      {transform:'rotate(90deg) scaleX(.05)',opacity:1}
+    ],{duration:1050,easing:'cubic-bezier(.35,.1,.35,1)'});
     for(var i=0;i<20;i++){
       var dx=-(8+Math.random()*20)*u, dy0=-(6+Math.random()*14)*u;
       var sz=(1.4+Math.random()*2.2)*u;
