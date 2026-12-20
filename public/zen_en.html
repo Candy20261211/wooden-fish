@@ -628,7 +628,6 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     void scene.offsetWidth;
     scene.classList.add('hit');
     clearTimeout(window.__hitT); window.__hitT=setTimeout(function(){ scene.classList.remove('hit'); }, 1150);
-    scene.classList.remove('shake'); void scene.offsetWidth; scene.classList.add('shake');
     try{ document.querySelectorAll('#scene>.bg,#fishSquash').forEach(function(el){ el.getAnimations().forEach(function(a){ try{ a.currentTime=0; a.play(); }catch(e){} }); }); }catch(e){}
     (function(){ var f=document.createElement('div'); f.className='impactFlash'; var u=scene.getBoundingClientRect().width/100; f.style.left=(window._px||46)+'%'; f.style.top=(window._py||42)+'%'; f.style.width=(12*u)+'px'; f.style.height=(12*u)+'px'; scene.appendChild(f);
       try{ f.animate([{transform:'translate(-50%,-50%) scale(.15)',opacity:1},{transform:'translate(-50%,-50%) scale(1.6)',opacity:0}],{duration:380,easing:'cubic-bezier(.2,.8,.3,1)'}); }catch(e){}
