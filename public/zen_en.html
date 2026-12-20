@@ -365,7 +365,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     document.getElementById('fishSquash').style.backgroundImage='url('+themeImgs[themeIdx]+')';
     var _pm=document.getElementById('popMic'); if(_pm){ _pm.style.display='none'; document.getElementById('popMicImg').src=themeImgs[themeIdx]; }
     var _dr=document.getElementById('dragonOv'); if(_dr){ _dr.style.display='none'; document.getElementById('dragonOvImg').src=themeImgs[themeIdx]; }
-    var _pl=document.getElementById('planetOv'); if(_pl){ _pl.style.display=(themeIdx===3?'block':'none'); document.getElementById('planetOvImg').src=themeImgs[themeIdx]; }
+    var _pl=document.getElementById('planetOv'); if(_pl){ _pl.style.display='none'; }
     var _pll=document.getElementById('planetLayer'); if(_pll){ _pll.style.display='none'; }
     document.getElementById('fishSquash').style.display='';
     document.getElementById('malletImg').src=malletImgs[themeIdx]||malletImgs[0];
@@ -591,7 +591,6 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     if(themeIdx===4){ popcornBurst(); }
     knock(); ring(); if(navigator.vibrate) try{navigator.vibrate(18);}catch(e){}
     combo++; clearTimeout(comboT); comboT=setTimeout(function(){combo=0;cardShown=false;},1500);
-    if(themeIdx===3){ var po=document.getElementById('planetOv'); if(po){ po.classList.remove('jit'); void po.offsetWidth; po.classList.add('jit'); } }
     burst(); fxBurst(); fxTheme();
     if(combo%3===0){ cardShown=true; generate(); }
   }
