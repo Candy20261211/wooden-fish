@@ -91,7 +91,6 @@
   #btnStrike:hover,#btnTheme:hover{filter:brightness(1.14)}
   #btnStrike:active,#btnTheme:active{transform:scale(.998);filter:brightness(.94)}
   @keyframes strikeHi{0%,100%{opacity:0}50%{opacity:.55}}
-  .fx.popk{filter:brightness(.72) saturate(.9) contrast(1.06)}
   #btnStrike::after{content:"";position:absolute;top:calc(-1.2% + 7.6px);left:0.6%;right:0.6%;bottom:calc(-1.2% - 7.6px);filter:blur(2.5px);border-radius:999px;background:radial-gradient(circle at 50% 45%, rgba(255,246,216,.8), rgba(255,232,172,.45) 55%, rgba(255,220,146,.18) 85%);opacity:0;animation:strikeHi 2.6s ease-in-out infinite;pointer-events:none}
   #btnStrike:active{transform:scale(.96)!important;filter:brightness(.88)!important}
   #btnTheme{animation:none!important}
@@ -630,7 +629,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     for(var i=0;i<spots.length;i++){
       var k=document.createElement('div'); k.className='fx popk';
       var ks=(2.0+Math.random()*0.9)*u;
-      k.style.cssText='left:'+cx+'%;top:'+cy+'%;width:'+ks+'px;height:'+(ks*.86)+'px;opacity:0;background-image:url(./pop'+(['','2','3'][i%3])+'.png)'; var rrot=(Math.random()*360).toFixed(0);
+      k.style.cssText='left:'+cx+'%;top:'+cy+'%;width:'+ks+'px;height:'+(ks*.86)+'px;opacity:0;background-image:url(./popw'+(i%3+1)+'.png)'; var rrot=(Math.random()*360).toFixed(0);
       fxLayer.appendChild(k); window.__popks.push(k);
       var dx=(spots[i][0]-cx)*u, dy=(spots[i][1]-cy)*v+148;
       fxAn(k,[
