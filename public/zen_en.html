@@ -518,9 +518,10 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
       var ca=(-160+c*40+Math.random()*22)*Math.PI/180;
       var cd=(14+Math.random()*10)*u;
       var cdx=Math.cos(ca)*cd, cdy=Math.sin(ca)*cd;
-      var lx=cdx*1.25+(Math.random()*6-3)*u;
-      var ly=landY+(Math.random()*4-2)*u;
-      var lx2=lx+(Math.random()*10-5)*u;
+      var txp=5+Math.random()*90;
+      var lx=(txp/100*r.width)-(cx/100*r.width);
+      var ly=landY+(Math.random()*8-6)*u;
+      var lx2=lx+(Math.random()*14-7)*u;
       var dur=1250+Math.random()*350;
       coin.animate([
         {transform:'translate(calc(-50% + '+(cdx*.45)+'px), calc(-50% + '+(cdy*.45)+'px)) scale(.4)',opacity:0},
