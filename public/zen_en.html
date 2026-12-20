@@ -131,32 +131,15 @@
   #stars i{position:absolute;color:#fff;font-style:normal;line-height:1;opacity:.2;text-shadow:0 0 6px rgba(200,225,255,.9);animation:tw 3.2s ease-in-out infinite}
   @keyframes tw{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.95;transform:scale(1.25)}}
 
-  #popDude{position:absolute;left:60%;top:46%;width:7.2%;z-index:20;pointer-events:none;opacity:0;
-    transition:opacity .25s ease, left 1.25s cubic-bezier(.35,.1,.35,1), top .5s ease}
+  #popDude{position:absolute;left:60%;top:44%;width:7.2%;z-index:20;pointer-events:none;opacity:0;
+    transition:opacity .25s ease, left 1.25s cubic-bezier(.35,.1,.35,1), top .45s ease, width .25s ease}
   #popDude.on{opacity:1}
-  #popDude.walk img{animation:dudeStep .32s infinite alternate ease-in-out}
-  @keyframes dudeStep{from{transform:rotate(-3deg) translateY(0)}to{transform:rotate(3deg) translateY(-2.5%)}}
-  #popDude.sit img{transform:scaleY(.86) translateY(6%);filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
-  #popDude.eat img{animation:dudeEat .7s ease-in-out}
-  @keyframes dudeEat{0%{transform:scaleY(.86) translateY(6%) rotate(0)}35%{transform:scaleY(.86) translateY(6%) rotate(-6deg)}65%{transform:scaleY(.86) translateY(6%) rotate(-6deg)}100%{transform:scaleY(.86) translateY(6%) rotate(0)}}
-  #popDude img{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 5px rgba(0,0,0,.5));transform-origin:50% 100%;will-change:transform}
-  #popDude .leg{transform-box:fill-box;transform-origin:50% 0%}
-  #popDude.walk .legL{animation:legA .3s infinite alternate ease-in-out}
-  #popDude.walk .legR{animation:legB .3s infinite alternate ease-in-out}
-  @keyframes legA{from{transform:rotate(20deg)}to{transform:rotate(-20deg)}}
-  @keyframes legB{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
-  #popDude.sit{top:51%}
-  #popDude.sit .legL{transform:rotate(-70deg) translateY(2px)}
-  #popDude.sit .legR{transform:rotate(-78deg) translateY(2px)}
-  #popDude.sit .legL{transform:rotate(74deg)}
-  #popDude.sit .legR{transform:rotate(84deg)}
-  #popDude.sit .armR{transform:rotate(-58deg);transform-origin:50% 0%}
-  #popDude .armR{transform-box:fill-box;transform-origin:50% 0%}
-  #popDude.eat .armR{animation:armEat .7s ease-in-out}
-  @keyframes armEat{0%{transform:rotate(-58deg)}40%{transform:rotate(-150deg)}60%{transform:rotate(-150deg)}100%{transform:rotate(-58deg)}}
-  #popDude.eat .headG{animation:headNod .7s ease-in-out}
-  #popDude .headG{transform-box:fill-box;transform-origin:50% 100%}
-  @keyframes headNod{0%{transform:rotate(0)}40%{transform:rotate(-7deg) translateY(2px)}100%{transform:rotate(0)}}
+  #popDude img{width:100%;height:auto;display:block;filter:drop-shadow(0 3px 5px rgba(0,0,0,.55));transform-origin:50% 100%;will-change:transform}
+  #popDude.walk img{animation:dudeStep .30s infinite alternate ease-in-out}
+  @keyframes dudeStep{from{transform:rotate(-3.5deg) translateY(0)}to{transform:rotate(3.5deg) translateY(-3%)}}
+  #popDude.sit{top:48%;width:11%}
+  #popDude.eat img{animation:dudeEat .72s ease-in-out}
+  @keyframes dudeEat{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3%) rotate(-3deg)}45%{transform:translateY(0) rotate(1.5deg)}70%{transform:translateY(-2.5%) rotate(-2deg)}100%{transform:translateY(0) rotate(0)}}
   .popk{background:url('./pop.png') center/contain no-repeat;border-radius:0;box-shadow:none}
   .popk::before,.popk::after{display:none}
   #mist{position:absolute;left:0;top:0;width:100%;height:62%;pointer-events:none;z-index:1;display:none;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 55%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,#000 55%,rgba(0,0,0,0) 100%)}
@@ -662,11 +645,12 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
   function startPopDude(){
     var d=document.getElementById('popDude'); if(!d) return;
     d.classList.remove('sit','walk','eat');
+    var im=d.querySelector('img'); if(im) im.src='./popdude.png';
     d.style.left='74%'; d.style.top='50%';
     d.classList.add('on','walk');
     void d.offsetWidth;
     d.style.left='60%';
-    setTimeout(function(){ d.classList.remove('walk'); d.classList.add('sit'); },1260);
+    setTimeout(function(){ d.classList.remove('walk'); if(im) im.src='./popdude_sit.png'; d.classList.add('sit'); },1260);
     for(var n=0;n<4;n++){
       (function(nn){
         setTimeout(function(){
