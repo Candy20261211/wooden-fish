@@ -491,7 +491,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     }
     for(var c=0;c<9;c++){
       var coin=document.createElement('div'); coin.className='fx';
-      coin.style.cssText='left:'+cx+'%;top:'+cy+'%;width:'+(4.2*u)+'px;height:'+(4.2*u)+'px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #fff8c0, #f7cb45 55%, #a87a1a);box-shadow:0 0 10px rgba(255,210,90,.9), inset 0 0 0 2px rgba(150,110,20,.45);color:#7a4f00;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:'+(2.4*u)+'px;transform:translate(-50%,-50%)';
+      coin.style.cssText='left:'+cx+'%;top:'+cy+'%;width:'+(4.2*u)+'px;height:'+(4.2*u)+'px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #fff8c0, #f7cb45 55%, #a87a1a);box-shadow:0 0 10px rgba(255,210,90,.9), inset 0 0 0 2px rgba(150,110,20,.45);color:#7a4f00;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:'+(2.4*u)+'px;transform:translate(-50%,-50%);opacity:0';
       coin.textContent='¥';
       fxLayer.appendChild(coin);
       var ca=(c*40+Math.random()*26)*Math.PI/180;
@@ -499,10 +499,10 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
       var cdx=Math.cos(ca)*cd, cdy=Math.sin(ca)*cd;
       fxAn(coin,[
         {transform:'translate(calc(-50% + '+(cdx*0.42)+'px), calc(-50% + '+(cdy*0.42)+'px)) scale(.45) rotateY(0deg)'},
-        {transform:'translate(calc(-50% + '+cdx+'px), calc(-50% + '+cdy+'px)) scale(1.1) rotateY(360deg)',offset:.24},
+        {transform:'translate(calc(-50% + '+cdx+'px), calc(-50% + '+cdy+'px)) scale(1.1) rotateY(360deg)',opacity:1,offset:.24},
         {transform:'translate(calc(-50% + '+(cdx*1.08)+'px), calc(-50% + '+(cdy*1.06)+'px)) scale(1.05) rotateY(450deg)',opacity:1,offset:.72},
         {transform:'translate(calc(-50% + '+(cdx*1.22)+'px), calc(-50% + '+(cdy*1.14)+'px)) scale(.25) rotateY(720deg)',opacity:0}
-      ],{duration:1600+Math.random()*300,delay:c*55,easing:'cubic-bezier(.2,.6,.35,1)'});
+      ],{duration:1600+Math.random()*300,delay:c*25,easing:'cubic-bezier(.2,.6,.35,1)'});
     }
   }
   function fxPlanet(){
