@@ -487,13 +487,13 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
          {transform:'translate(calc(-50% + '+dx2+'px), calc(-50% + '+(dy2+12*u)+'px)) scale(.4)',opacity:0}],
         760+Math.random()*400,Math.random()*60,'cubic-bezier(.15,.65,.3,1)');
     }
-    for(var c=0;c<6;c++){
+    for(var c=0;c<9;c++){
       var coin=document.createElement('div'); coin.className='fx';
       coin.style.cssText='left:'+cx+'%;top:'+cy+'%;width:'+(4.2*u)+'px;height:'+(4.2*u)+'px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #fff8c0, #f7cb45 55%, #a87a1a);box-shadow:0 0 10px rgba(255,210,90,.9), inset 0 0 0 2px rgba(150,110,20,.45);color:#7a4f00;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:'+(2.4*u)+'px;transform:translate(-50%,-50%)';
       coin.textContent='¥';
       fxLayer.appendChild(coin);
-      var ca=(-90+(c-2.5)*26+Math.random()*10)*Math.PI/180;
-      var cd=(16+Math.random()*10)*u;
+      var ca=(c*40+Math.random()*26)*Math.PI/180;
+      var cd=(13+Math.random()*14)*u;
       var cdx=Math.cos(ca)*cd, cdy=Math.sin(ca)*cd;
       fxAn(coin,[
         {transform:'translate(-50%,-50%) scale(.2) rotateY(0deg)'},
