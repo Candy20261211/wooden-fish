@@ -573,8 +573,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     var landY=(0.93*r.height)-(cy/100*r.height);
     for(var c=0;c<9;c++){
       var coin=document.createElement('div');
-      coin.style.cssText='position:absolute;pointer-events:none;will-change:transform,opacity;left:'+cx+'%;top:'+cy+'%;width:'+(4.2*u)+'px;height:'+(4.2*u)+'px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #fff8c0, #f7cb45 55%, #a87a1a);box-shadow:0 0 4px rgba(255,210,90,.6), inset 0 0 0 2px rgba(150,110,20,.45);color:#7a4f00;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:'+(2.4*u)+'px;transform:translate(-50%,-50%);opacity:0';
-      coin.textContent='¥';
+      coin.style.cssText='position:absolute;pointer-events:none;will-change:transform,opacity;left:'+cx+'%;top:'+cy+'%;width:'+(4.2*u)+'px;height:'+(4.2*u)+'px;background:url(./coin_spin.webp) center/contain no-repeat;filter:drop-shadow(0 0 4px rgba(255,210,90,.55));transform:translate(-50%,-50%);opacity:0';
       fxLayer.appendChild(coin); window.__coins.push(coin);
       var ca=(-160+c*40+Math.random()*22)*Math.PI/180;
       var cd=(14+Math.random()*10)*u;
@@ -588,8 +587,8 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
         {transform:'translate(calc(-50% + '+(cdx*.35)+'px), calc(-50% + '+(cdy*.35)+'px)) scale(.45)',opacity:0},
         {transform:'translate(calc(-50% + '+lx+'px), calc(-50% + '+cdy+'px)) scale(1.08) rotate('+rr+'deg)',opacity:1,offset:.16},
         {transform:'translate(calc(-50% + '+lx+'px), calc(-50% + '+(ly-16*u)+'px)) scale(1) rotate('+(rr+25)+'deg)',opacity:1,offset:.55},
-        {transform:'translate(calc(-50% + '+lx+'px), calc(-50% + '+ly+'px)) scale(1) rotateX(72deg) rotate('+rr+'deg)',opacity:1,offset:.9},
-        {transform:'translate(calc(-50% + '+lx+'px), calc(-50% + '+ly+'px)) scale(1) rotateX(72deg) rotate('+rr+'deg)',opacity:1}
+        {transform:'translate(calc(-50% + '+lx+'px), calc(-50% + '+ly+'px)) scale(1) rotate('+rr+'deg)',opacity:1,offset:.9},
+        {transform:'translate(calc(-50% + '+lx+'px), calc(-50% + '+ly+'px)) scale(1) rotate('+rr+'deg)',opacity:1}
       ],{duration:dur,delay:c*25,fill:'forwards'});
     }
   }
