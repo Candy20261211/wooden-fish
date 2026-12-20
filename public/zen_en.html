@@ -90,7 +90,8 @@
   #btnStrike::after{content:"";position:absolute;inset:0;border-radius:999px;background:radial-gradient(circle at 50% 45%, rgba(255,250,228,.95), rgba(255,236,180,.6) 55%, rgba(255,224,150,.25) 85%);opacity:0;animation:strikeHi 2.6s ease-in-out infinite;pointer-events:none}
   #btnStrike:active{transform:scale(.96)!important;filter:brightness(.88)!important}
   #btnTheme{animation:none!important}
-  #btnTheme::after{content:"";position:absolute;inset:0;border-radius:999px;pointer-events:none;transform:translateX(8.6%);animation:btnBreath 3.4s ease-in-out infinite}
+  #btnTheme::after{content:"";position:absolute;inset:0;border-radius:999px;pointer-events:none;overflow:hidden;background:linear-gradient(112deg, rgba(255,255,255,0) 40%, rgba(255,249,228,.0) 44%, rgba(255,249,228,.62) 50%, rgba(255,249,228,0) 56%, rgba(255,255,255,0) 60%);background-size:260% 100%;background-position:150% 0;animation:sheenSweep 4.2s ease-in-out infinite}
+  @keyframes sheenSweep{0%{background-position:150% 0;opacity:0}10%{opacity:1}48%{background-position:-60% 0;opacity:1}60%{opacity:0}100%{background-position:-60% 0;opacity:0}}
   #btnTheme:hover{animation:none!important;box-shadow:0 0 0 1.5px rgba(233,201,143,.34),0 0 14px rgba(233,201,143,.34)}
   #scene[data-t="0"].hit #fishSquash{animation:squash0 .58s cubic-bezier(.2,.85,.25,1)}
   #scene[data-t="1"].hit #fishSquash{animation:squash1 .95s cubic-bezier(.25,.8,.3,1)}
