@@ -40,7 +40,7 @@
   #btnStrike:active,#btnTheme:active{transform:scale(.965)}
 
   #btnStrike,#btnTheme{z-index:25}
-@keyframes tflash{0%{opacity:0}30%{opacity:.55}100%{opacity:0}}
+@keyframes tflash{0%{opacity:0}22%{opacity:.85}100%{opacity:0}}
   .tflash{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:radial-gradient(circle at 50% 50%, rgba(255,240,200,.9), rgba(233,201,143,.25) 45%, transparent 70%);animation:tflash .5s ease-out forwards;pointer-events:none;z-index:2}
 
   @media (max-width:700px){
@@ -85,7 +85,7 @@
   #btnStrike,#btnTheme{border-radius:999px;animation:none;background:transparent;box-shadow:none;transition:transform .07s ease, filter .07s ease}
   #btnStrike:hover,#btnTheme:hover{filter:brightness(1.14)}
   #btnStrike:active,#btnTheme:active{transform:scale(.98);filter:brightness(.9)}
-  @keyframes strikeBreath{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.018);filter:brightness(1.1)}}
+  @keyframes strikeBreath{0%,100%{transform:scale(1);filter:brightness(1);box-shadow:0 0 0 0 rgba(233,201,143,0)}50%{transform:scale(1.035);filter:brightness(1.16);box-shadow:0 0 0 2px rgba(233,201,143,.22),0 0 22px rgba(233,201,143,.35)}}
   #btnStrike{animation:strikeBreath 2.6s ease-in-out infinite}
   #btnStrike:active{animation:none!important;transform:scale(.96)!important;filter:brightness(.88)!important}
   #btnTheme{animation:btnBreath 3.4s ease-in-out infinite!important}
