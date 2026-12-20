@@ -133,7 +133,7 @@
   #stars i{position:absolute;color:#fff;font-style:normal;line-height:1;opacity:.2;text-shadow:0 0 6px rgba(200,225,255,.9);animation:tw 3.2s ease-in-out infinite}
   @keyframes tw{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.95;transform:scale(1.25)}}
 
-  #popDude{position:absolute;left:calc(13% - 124px);top:calc(55% + 69px);width:17%;z-index:20;pointer-events:none;opacity:0;transition:opacity .35s ease;filter:drop-shadow(0 5px 10px rgba(0,0,0,.5))}
+  #popDude{position:absolute;left:2.24%;top:63%;width:17%;z-index:20;pointer-events:none;opacity:0;transition:opacity .35s ease;filter:drop-shadow(0 5px 10px rgba(0,0,0,.5))}
   #popDude.on{opacity:1}
   .popk{background:url('./pop.png') center/contain no-repeat;border-radius:0;box-shadow:none}
   .popk::before,.popk::after{display:none}
@@ -145,6 +145,7 @@
   @keyframes cloudMove{0%{transform:translateX(0)}100%{transform:translateX(var(--cx))}}
   #scene.switching #btnStrike, #scene.switching #btnTheme{animation:none!important;opacity:0!important;box-shadow:none!important;filter:none!important}
   #scene.switching #btnStrike::after,#scene.switching #btnTheme::after{display:none!important}
+  #scene.switching #digitBox{opacity:0!important}
   .hot{position:absolute;background:transparent;border:0;padding:0;cursor:pointer;border-radius:14px;z-index:25}
   #hitFish{left:22%;top:18%;width:50%;height:46%;border-radius:40%}
   #btnStrike{left:35.0%;top:65.1%;width:30.0%;height:8.4%}
