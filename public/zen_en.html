@@ -147,6 +147,9 @@
   @keyframes headNod{0%{transform:rotate(0)}40%{transform:rotate(-7deg) translateY(2px)}100%{transform:rotate(0)}}
   .popk{background:url('./pop.png') center/contain no-repeat;border-radius:0;box-shadow:none}
   .popk::before,.popk::after{display:none}
+  #mist{position:absolute;inset:0;pointer-events:none;z-index:1;display:none;overflow:hidden}
+  #mist i{position:absolute;border-radius:50%;filter:blur(26px);opacity:.16;background:radial-gradient(circle at 50% 50%, rgba(235,240,255,.95), rgba(190,205,235,.35) 55%, rgba(180,200,235,0) 75%);animation:mistDrift linear infinite}
+  @keyframes mistDrift{0%{transform:translateX(-12%) scale(1)}50%{transform:translateX(12%) scale(1.06)}100%{transform:translateX(-12%) scale(1)}}
   .hot{position:absolute;background:transparent;border:0;padding:0;cursor:pointer;border-radius:14px;z-index:25}
   #hitFish{left:22%;top:18%;width:50%;height:46%;border-radius:40%}
   #btnStrike{left:35.2%;top:64.9%;width:29.4%;height:5.6%}
@@ -201,6 +204,7 @@
   <div id="popMic"><img id="popMicImg" src="./theme_popcorn.png" alt=""></div>
   <div id="dragonOv"><img id="dragonOvImg" src="./theme_dragon.png" alt=""></div>
   <div id="stars"></div>
+  <div id="mist"></div>
   <div id="popDude"><svg viewBox="0 0 80 96" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="gSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe6c8"/><stop offset="1" stop-color="#e8bd94"/></linearGradient>
@@ -415,6 +419,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     await streamCard(prompt,'Merit Card');
   }
 
+  (function(){ var ms=document.getElementById('mist'); if(!ms) return; var pts=[[12,28,34],[70,18,26],[58,36,30],[24,44,22],[80,46,20]]; for(var i=0;i<pts.length;i++){ var d=document.createElement('i'); d.style.cssText='left:'+pts[i][0]+'%;top:'+pts[i][1]+'%;width:'+pts[i][2]+'%;height:'+(pts[i][2]*0.42)+'%;animation-duration:'+(18+Math.random()*16).toFixed(1)+'s;animation-delay:'+(-Math.random()*12).toFixed(1)+'s;opacity:'+(0.10+Math.random()*0.1).toFixed(2); ms.appendChild(d); } })();
   (function(){ var st=document.getElementById('stars'); if(!st) return; var pts=[[4,14],[12,30],[20,9],[27,44],[6,52],[78,12],[90,26],[96,44],[75,34],[88,50]]; var gl=['✦']; for(var i=0;i<pts.length;i++){ var d=document.createElement('i'); var sz=(0.5+Math.random()*0.45).toFixed(2); d.textContent=gl[i%gl.length]; d.style.cssText='left:'+pts[i][0]+'%;top:'+pts[i][1]+'%;font-size:'+sz+'vw;animation-delay:'+(-Math.random()*3.2)+'s;animation-duration:'+(1.5+Math.random()*4.8).toFixed(2)+'s'; st.appendChild(d); }
     var ypts=[[3,36],[10,18],[18,50],[29,22],[80,40],[86,18],[94,32],[72,52]];
     for(var k=0;k<ypts.length;k++){ var y=document.createElement('i'); var ys=(0.5+Math.random()*0.4).toFixed(2); y.textContent='✦'; y.style.cssText='left:'+ypts[k][0]+'%;top:'+ypts[k][1]+'%;font-size:'+ys+'vw;color:#ffe6a0;text-shadow:0 0 6px rgba(255,214,130,.95);animation-delay:'+(-Math.random()*3.2)+'s;animation-duration:'+(1.1+Math.random()*3.6).toFixed(2)+'s'; st.appendChild(y); } })();
@@ -425,7 +430,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     var _pd=document.getElementById('popDude'); if(_pd){ _pd.classList.remove('on','walk','sit','eat'); }
     if(window.__coins){ window.__coins.forEach(function(e){e.remove();}); window.__coins=[]; }
     document.getElementById('scene').setAttribute('data-t',themeIdx);
-    var _st=document.getElementById('stars'); if(_st) _st.style.display=(themeIdx===3?'block':'none');
+    var _st=document.getElementById('stars'); if(_st) _st.style.display=(themeIdx===3?'block':'none'); var _ms=document.getElementById('mist'); if(_ms) _ms.style.display=(themeIdx===3?'block':'none');
     var _h=document.getElementById('hint'); if(_h) _h.style.display=(themeIdx===0?'block':'none');
     var name=themes[themeIdx];
     var _bgEl=document.querySelector('#scene>.bg'); _bgEl.style.transition='opacity .28s ease, transform .35s ease'; _bgEl.style.opacity=0; _bgEl.style.transform='scale(1.03)'; setTimeout(function(){ _bgEl.src=themeImgs[themeIdx]; _bgEl.style.opacity=1; _bgEl.style.transform='none'; },200);
