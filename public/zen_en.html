@@ -17,13 +17,13 @@
     100%{transform:translate(0,0) scale(1,1)}
   }
   #scene>.bg{transform-origin:46% 47%}
-  .ring{position:absolute;left:50%;top:39%;width:22%;z-index:5;pointer-events:none;aspect-ratio:1;transform:translate(-50%,-50%) scale(.25);
+  .ring{position:absolute;left:50%;top:39%;width:14%;z-index:5;pointer-events:none;aspect-ratio:1;transform:translate(-50%,-50%) scale(.25);
     border:2px solid #e9c98f;border-radius:50%;pointer-events:none;opacity:0;
-    box-shadow:0 0 22px rgba(233,201,143,.85),inset 0 0 16px rgba(255,214,150,.4);
+    box-shadow:0 0 9px rgba(233,201,143,.65),inset 0 0 7px rgba(255,214,150,.3);
     animation:ringOut .55s cubic-bezier(.15,.7,.2,1) forwards}
   .ring.two{animation-duration:.75s;border-width:1px;opacity:.5}
   @keyframes ringOut{0%{transform:translate(-50%,-50%) scale(.22);opacity:.95}
-    70%{opacity:.3}100%{transform:translate(-50%,-50%) scale(1.45);opacity:0}}
+    70%{opacity:.25}100%{transform:translate(-50%,-50%) scale(1.18);opacity:0}}
   #fishSquash{position:absolute;left:32%;top:24%;width:36%;height:31%;
     background:url(./zen_en_2k.png) no-repeat;background-size:277.8% 322.6%;
     background-position:50% 34.8%;opacity:0;pointer-events:none;z-index:9;
@@ -502,8 +502,8 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
   }
   function fxZen(){
     var r=scene.getBoundingClientRect(), u=r.width/100, cx=46, cy=42;
-    fxPuffRing(cx,cy,9,'rgba(244,214,150,.85)',620,0);
-    fxPuffRing(cx,cy,12,'rgba(244,214,150,.45)',780,90);
+    fxPuffRing(cx,cy,6,'rgba(244,214,150,.7)',620,0);
+    fxPuffRing(cx,cy,8,'rgba(244,214,150,.38)',780,90);
     for(var i=0;i<8;i++){
       var ang=i*45+Math.random()*8-4;
       var el=document.createElement('div'); el.className='fx';
