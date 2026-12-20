@@ -572,7 +572,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     }
   }
   function fxDragon(){
-    var r=scene.getBoundingClientRect(), u=r.width/100, cx=47, cy=41;
+    var r=scene.getBoundingClientRect(), u=r.width/100, cx=(window._px!=null?window._px:47), cy=(window._py!=null?window._py:41);
     var fl=document.createElement('div'); fl.className='fx';
     fl.style.cssText='left:'+cx+'%;top:'+cy+'%;width:'+(13*u)+'px;height:'+(13*u)+'px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle, rgba(255,196,110,.30), rgba(255,140,50,.14) 45%, transparent 72%)';
     fxLayer.appendChild(fl);
@@ -630,7 +630,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     }
   }
   function fxPlanet(){
-    var r=scene.getBoundingClientRect(), u=r.width/100, cx=46, cy=41;
+    var r=scene.getBoundingClientRect(), u=r.width/100, cx=(window._px!=null?window._px:46), cy=(window._py!=null?window._py:41);
     fxPuffRing(cx,cy,15,'rgba(150,220,255,.95)',600,0);
     fxPuffRing(cx,cy,21,'rgba(120,190,255,.55)',760,80);
     for(var i=0;i<20;i++){
