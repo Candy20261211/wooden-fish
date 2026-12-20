@@ -511,7 +511,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     return el;
   }
   function fxZen(){
-    var r=scene.getBoundingClientRect(), u=r.width/100, cx=46, cy=42;
+    var r=scene.getBoundingClientRect(), u=r.width/100, cx=(window._px!=null?window._px:46), cy=(window._py!=null?window._py:42);
     fxPuffRing(cx,cy,6,'rgba(244,214,150,.7)',620,0);
     fxPuffRing(cx,cy,8,'rgba(244,214,150,.38)',780,90);
     for(var i=0;i<8;i++){
@@ -725,7 +725,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
   document.getElementById('panelClose').addEventListener('click',function(){document.getElementById('panelWrap').classList.remove('show');});
   document.getElementById('hitFish').addEventListener('click',strike);
   document.getElementById('btnStrike').addEventListener('click',function(){
-    var b=this; if(!b) return; var f=document.createElement('div'); f.className='tflash'; b.appendChild(f); setTimeout(function(){f.remove();},520);
+    window._px=46; window._py=42; var b=this; if(!b) return; var f=document.createElement('div'); f.className='tflash'; b.appendChild(f); setTimeout(function(){f.remove();},520);
   });
   document.getElementById('btnStrike').addEventListener('click',strike);
 
