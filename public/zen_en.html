@@ -730,8 +730,8 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
   document.getElementById('btnStrike').addEventListener('click',strike);
 
 (function(){ ['btnStrike','btnTheme'].forEach(function(id){ var b=document.getElementById(id); if(!b) return;
-  ['pointerdown','touchstart'].forEach(function(ev){ b.addEventListener(ev,function(){ b.classList.add('pressing'); setTimeout(function(){ b.classList.remove('pressing'); },140); },{passive:true}); });
-  ['pointerup','pointercancel','pointerleave','touchend'].forEach(function(ev){ b.addEventListener(ev,function(){ setTimeout(function(){ b.classList.remove('pressing'); },110); },{passive:true}); });
+  ['pointerdown','touchstart'].forEach(function(ev){ b.addEventListener(ev,function(){ b.classList.add('pressing'); setTimeout(function(){ b.classList.remove('pressing'); },200); },{passive:true}); });
+  ['pointerup','pointercancel','pointerleave','touchend'].forEach(function(ev){ b.addEventListener(ev,function(){ setTimeout(function(){ b.classList.remove('pressing'); },230); },{passive:true}); });
 }); })();
   document.getElementById('btnTheme').addEventListener('click',changeTheme);
   document.getElementById('themeFloat').addEventListener('click',changeTheme);
