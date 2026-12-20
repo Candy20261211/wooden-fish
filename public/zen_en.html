@@ -363,7 +363,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     var name=themes[themeIdx];
     var _bgEl=document.querySelector('#scene>.bg'); _bgEl.style.transition='opacity .28s ease, transform .35s ease'; _bgEl.style.opacity=0; _bgEl.style.transform='scale(1.03)'; setTimeout(function(){ _bgEl.src=themeImgs[themeIdx]; _bgEl.style.opacity=1; _bgEl.style.transform='none'; },200);
     document.getElementById('fishSquash').style.backgroundImage='url('+themeImgs[themeIdx]+')';
-    var _pm=document.getElementById('popMic'); if(_pm){ _pm.style.display=(themeIdx===4?'block':'none'); document.getElementById('popMicImg').src=themeImgs[themeIdx]; }
+    var _pm=document.getElementById('popMic'); if(_pm){ _pm.style.display='none'; document.getElementById('popMicImg').src=themeImgs[themeIdx]; }
     var _dr=document.getElementById('dragonOv'); if(_dr){ _dr.style.display='none'; document.getElementById('dragonOvImg').src=themeImgs[themeIdx]; }
     var _pl=document.getElementById('planetOv'); if(_pl){ _pl.style.display='none'; }
     var _pll=document.getElementById('planetLayer'); if(_pll){ _pll.style.display='none'; }
@@ -588,7 +588,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     (function(){ var f=document.createElement('div'); f.className='impactFlash'; var u=scene.getBoundingClientRect().width/100; f.style.left=(window._px||46)+'%'; f.style.top=(window._py||42)+'%'; f.style.width=(12*u)+'px'; f.style.height=(12*u)+'px'; scene.appendChild(f);
       try{ f.animate([{transform:'translate(-50%,-50%) scale(.15)',opacity:1},{transform:'translate(-50%,-50%) scale(1.6)',opacity:0}],{duration:380,easing:'cubic-bezier(.2,.8,.3,1)'}); }catch(e){}
       setTimeout(function(){ f.remove(); },420); })();
-    if(themeIdx===4){ popcornBurst(); var pm=document.getElementById('popMic'); if(pm){ pm.classList.remove('jit'); void pm.offsetWidth; pm.classList.add('jit'); } }
+    if(themeIdx===4){ popcornBurst(); }
     knock(); ring(); if(navigator.vibrate) try{navigator.vibrate(18);}catch(e){}
     combo++; clearTimeout(comboT); comboT=setTimeout(function(){combo=0;cardShown=false;},1500);
     burst(); fxBurst(); fxTheme();
