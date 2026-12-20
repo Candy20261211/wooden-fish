@@ -85,8 +85,8 @@
   #btnStrike,#btnTheme{border-radius:999px;animation:none;background:transparent;box-shadow:none;transition:transform .07s ease, filter .07s ease}
   #btnStrike:hover,#btnTheme:hover{filter:brightness(1.14)}
   #btnStrike:active,#btnTheme:active{transform:scale(.98);filter:brightness(.9)}
-  @keyframes strikeHi{0%,100%{opacity:0}50%{opacity:.6}}
-  #btnStrike::after{content:"";position:absolute;inset:0;border-radius:999px;background:radial-gradient(circle at 50% 45%, rgba(255,246,214,.55), rgba(255,228,160,.18) 60%, rgba(255,220,150,0) 85%);opacity:0;animation:strikeHi 2.6s ease-in-out infinite;pointer-events:none}
+  @keyframes strikeHi{0%,100%{opacity:0}50%{opacity:.95}}
+  #btnStrike::after{content:"";position:absolute;inset:0;border-radius:999px;background:radial-gradient(circle at 50% 45%, rgba(255,250,228,.95), rgba(255,236,180,.6) 55%, rgba(255,224,150,.25) 85%);opacity:0;animation:strikeHi 2.6s ease-in-out infinite;pointer-events:none}
   #btnStrike:active{transform:scale(.96)!important;filter:brightness(.88)!important}
   #btnTheme{animation:btnBreath 3.4s ease-in-out infinite!important}
   #btnTheme:hover{animation:none!important;box-shadow:0 0 0 1.5px rgba(233,201,143,.34),0 0 14px rgba(233,201,143,.34)}
