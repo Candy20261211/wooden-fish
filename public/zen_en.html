@@ -486,11 +486,11 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
   function fxDragon(){
     var r=scene.getBoundingClientRect(), u=r.width/100, cx=47, cy=41;
     var fl=document.createElement('div'); fl.className='fx';
-    fl.style.cssText='left:'+cx+'%;top:'+cy+'%;width:'+(24*u)+'px;height:'+(24*u)+'px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle, rgba(255,196,110,.30), rgba(255,140,50,.14) 45%, transparent 72%)';
+    fl.style.cssText='left:'+cx+'%;top:'+cy+'%;width:'+(13*u)+'px;height:'+(13*u)+'px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle, rgba(255,196,110,.30), rgba(255,140,50,.14) 45%, transparent 72%)';
     fxLayer.appendChild(fl);
     fxAn(fl,[{opacity:0},{opacity:1,offset:.18},{opacity:0}],{duration:380,easing:'ease-out'});
-    fxPuffRing(cx,cy,14,'rgba(255,140,50,.8)',600,0);
-    fxPuffRing(cx,cy,17,'rgba(255,200,110,.42)',760,80);
+    fxPuffRing(cx,cy,9,'rgba(255,150,60,.75)',560,0);
+    fxPuffRing(cx,cy,11,'rgba(255,205,120,.40)',700,70);
     for(var i=0;i<4;i++){
       var sz=(16+i*5)*u;
       var el=document.createElement('div'); el.className='fx';
