@@ -500,7 +500,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
       fxAn(coin,[
         {transform:'translate(-50%,-50%) scale(.2) rotateY(0deg)'},
         {transform:'translate(calc(-50% + '+cdx+'px), calc(-50% + '+cdy+'px)) scale(1.1) rotateY(360deg)',offset:.42},
-        {transform:'translate(calc(-50% + '+(cdx*1.25)+'px), calc(-50% + '+(cdy+20*u)+'px)) scale(.9) rotateY(720deg)'}
+        {transform:'translate(calc(-50% + '+(cdx*1.2)+'px), calc(-50% + '+(cdy*1.05)+'px)) scale(.25) rotateY(720deg)',opacity:0}
       ],{duration:800+Math.random()*200,delay:c*45,easing:'cubic-bezier(.2,.6,.35,1)'});
     }
   }
