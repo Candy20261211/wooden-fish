@@ -327,6 +327,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     tick();
     (function(){ var f=document.createElement('div'); f.className='tflash'; document.getElementById('scene').appendChild(f); setTimeout(function(){f.remove();},520); })();
     themeIdx=(themeIdx+1)%themes.length;
+    if(window.__coins){ window.__coins.forEach(function(e){e.remove();}); window.__coins=[]; }
     document.getElementById('scene').setAttribute('data-t',themeIdx);
     var _h=document.getElementById('hint'); if(_h) _h.style.display=(themeIdx===0?'block':'none');
     var name=themes[themeIdx];
