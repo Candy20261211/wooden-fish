@@ -104,7 +104,10 @@
   @keyframes bgPop{0%{transform:none}10%{transform:translate(1.3%,.9%) rotate(.5deg)}22%{transform:translate(-1.2%,-.8%) rotate(-.5deg)}34%{transform:translate(1.0%,.6%) rotate(.4deg)}46%{transform:translate(-.8%,-.5%) rotate(-.3deg)}58%{transform:translate(.5%,.3%)}70%{transform:translate(-.3%,-.2%)}100%{transform:none}}
   #scene[data-t="2"].hit .bg{animation:bgDragon .58s cubic-bezier(.2,.8,.3,1)}
   #scene[data-t="3"].hit .bg{animation:bgPlanet .8s ease-out}
-  #scene[data-t="4"].hit .bg{animation:bgPop .42s linear}
+  #popMic{position:absolute;left:20%;top:25%;width:34%;height:38%;overflow:hidden;pointer-events:none;z-index:3;display:none}
+  #popMic img{position:absolute;left:-58.8%;top:-65.8%;width:294.1%;height:263.2%;max-width:none}
+  @keyframes popMicJit{0%{transform:none}12%{transform:translate(1.4%,1.2%) rotate(.9deg)}25%{transform:translate(-1.5%,-.9%) rotate(-.8deg)}38%{transform:translate(1.1%,.8%) rotate(.6deg)}52%{transform:translate(-.9%,-.5%) rotate(-.5deg)}66%{transform:translate(.6%,.4%) rotate(.3deg)}80%{transform:translate(-.3%,-.2%)}100%{transform:none}}
+  #popMic.jit{animation:popMicJit .45s linear}
   .hot{position:absolute;background:transparent;border:0;padding:0;cursor:pointer;border-radius:14px;z-index:25}
   #hitFish{left:22%;top:18%;width:50%;height:46%;border-radius:40%}
   #btnStrike{left:35%;top:64.5%;width:30%;height:8%}
@@ -156,6 +159,7 @@
   <div id="burstLayer"></div>
   <div id="fxLayer"></div>
   <img class="bg" src="./zen_en_2k.png" alt="Burn The Chat — Wooden Fish">
+  <div id="popMic"><img id="popMicImg" src="./theme_popcorn.png" alt=""></div>
   <div id="fishSquash"></div>
   <div id="mallet"><img id="malletImg" src="./mallet_sprite2.png" alt=""></div>
   <div id="digitBox"><img src="./zero_patch.png" alt=""><span id="merit">0</span></div>
@@ -204,12 +208,15 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
           var dur=0.24; var bf=actx.createBuffer(1,Math.floor(actx.sampleRate*dur),actx.sampleRate); var dd=bf.getChannelData(0);
           for(var i=0;i<dd.length;i++){ dd[i]=(Math.random()*2-1)*Math.pow(1-i/dd.length,2); }
           var src=actx.createBufferSource(); src.buffer=bf;
-          var lp=actx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.setValueAtTime(1100,t); lp.frequency.exponentialRampToValueAtTime(260,t+0.2);
-          var ng=actx.createGain(); ng.gain.setValueAtTime(0.4,t); ng.gain.exponentialRampToValueAtTime(0.001,t+0.24);
+          var lp=actx.createBiquadFilter(); lp.type='bandpass'; lp.frequency.setValueAtTime(420,t); lp.frequency.exponentialRampToValueAtTime(150,t+0.2); lp.Q.value=0.9;
+          var ng=actx.createGain(); ng.gain.setValueAtTime(0.45,t); ng.gain.exponentialRampToValueAtTime(0.001,t+0.26);
           src.connect(lp); lp.connect(ng); ng.connect(actx.destination); src.start(t);
-          var o3=actx.createOscillator(), g3=actx.createGain(); o3.type='sine'; o3.frequency.setValueAtTime(300,t); o3.frequency.exponentialRampToValueAtTime(110,t+0.18);
-          g3.gain.setValueAtTime(0.26,t); g3.gain.exponentialRampToValueAtTime(0.001,t+0.32);
-          o3.connect(g3); g3.connect(actx.destination); o3.start(t); o3.stop(t+0.34);
+          var o3=actx.createOscillator(), g3=actx.createGain(); o3.type='sine'; o3.frequency.setValueAtTime(230,t); o3.frequency.exponentialRampToValueAtTime(70,t+0.2);
+          g3.gain.setValueAtTime(0.34,t); g3.gain.exponentialRampToValueAtTime(0.001,t+0.34);
+          o3.connect(g3); g3.connect(actx.destination); o3.start(t); o3.stop(t+0.36);
+          var o4=actx.createOscillator(), g4=actx.createGain(); o4.type='sine'; o4.frequency.setValueAtTime(82,t); o4.frequency.exponentialRampToValueAtTime(48,t+0.22);
+          g4.gain.setValueAtTime(0.40,t); g4.gain.exponentialRampToValueAtTime(0.001,t+0.3);
+          o4.connect(g4); g4.connect(actx.destination); o4.start(t); o4.stop(t+0.32);
         })();
         return;
       }
@@ -351,6 +358,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     var name=themes[themeIdx];
     var _bgEl=document.querySelector('#scene>.bg'); _bgEl.style.transition='opacity .28s ease, transform .35s ease'; _bgEl.style.opacity=0; _bgEl.style.transform='scale(1.03)'; setTimeout(function(){ _bgEl.src=themeImgs[themeIdx]; _bgEl.style.opacity=1; _bgEl.style.transform='none'; },200);
     document.getElementById('fishSquash').style.backgroundImage='url('+themeImgs[themeIdx]+')';
+    var _pm=document.getElementById('popMic'); if(_pm){ _pm.style.display=(themeIdx===4?'block':'none'); document.getElementById('popMicImg').src=themeImgs[themeIdx]; }
     document.getElementById('fishSquash').style.display='none';
     document.getElementById('malletImg').src=malletImgs[themeIdx]||malletImgs[0];
     document.getElementById('malletImg').style.filter=(themeIdx===0?('drop-shadow(3px 6px 5px rgba(0,0,0,.55)) '+(malletFx[themeIdx]||'none')):'none');
@@ -627,7 +635,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     (function(){ var f=document.createElement('div'); f.className='impactFlash'; var u=scene.getBoundingClientRect().width/100; f.style.left=(window._px||46)+'%'; f.style.top=(window._py||42)+'%'; f.style.width=(30*u)+'px'; f.style.height=(30*u)+'px'; scene.appendChild(f);
       try{ f.animate([{transform:'translate(-50%,-50%) scale(.15)',opacity:1},{transform:'translate(-50%,-50%) scale(1.6)',opacity:0}],{duration:380,easing:'cubic-bezier(.2,.8,.3,1)'}); }catch(e){}
       setTimeout(function(){ f.remove(); },420); })();
-    if(themeIdx===4) popcornBurst();
+    if(themeIdx===4){ popcornBurst(); var pm=document.getElementById('popMic'); if(pm){ pm.classList.remove('jit'); void pm.offsetWidth; pm.classList.add('jit'); } }
     knock(); ring(); if(navigator.vibrate) try{navigator.vibrate(18);}catch(e){}
     combo++; clearTimeout(comboT); comboT=setTimeout(function(){combo=0;cardShown=false;},1500);
     burst(); fxBurst(); fxTheme();
