@@ -125,10 +125,7 @@
   #planetOv.jit{animation:planetJit .7s cubic-bezier(.25,.8,.3,1)}
   #scene[data-t="0"] #mallet{transform:rotate(7deg) scaleX(-1)}
   #planetClip{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;display:none;z-index:4;pointer-events:none}
-  #planetLayer{position:absolute;left:36%;top:23.83%;width:28%;aspect-ratio:1/1;display:block;pointer-events:none;transform-origin:50% 50%;border-radius:50%;overflow:hidden;background:transparent;-webkit-mask-image:radial-gradient(circle at 50% 50%, rgba(0,0,0,1) 86%, rgba(0,0,0,.95) 94%, rgba(0,0,0,0) 100%);mask-image:radial-gradient(circle at 50% 50%, rgba(0,0,0,1) 86%, rgba(0,0,0,.95) 94%, rgba(0,0,0,0) 100%)}
-  #planetTex{position:absolute;left:0;top:0;width:200%;height:100%;background:url(./planet_tex4.png) 0 0/100% 100% no-repeat;animation:planetRoll 30s linear infinite;will-change:transform}
-  @keyframes planetRoll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  #planetShade{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 31% 25%, rgba(255,255,255,.60), rgba(255,255,255,.18) 16%, rgba(255,255,255,0) 34%),radial-gradient(circle at 70% 76%, rgba(0,3,10,.80), rgba(0,3,10,.45) 34%, rgba(0,3,10,0) 64%),radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 52%, rgba(0,2,8,.45) 82%, rgba(0,2,8,.78) 100%),linear-gradient(120deg, rgba(210,255,240,.10) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,.28) 100%);box-shadow:inset -18px -22px 40px rgba(0,0,0,.50), inset 10px 10px 26px rgba(190,255,235,.16)}
+  #planetLayer{position:absolute;left:36%;top:26.15%;width:28%;height:auto;display:block;pointer-events:none;transform-origin:50% 50%;will-change:transform}
 
   @keyframes planetLayerAnim{0%{transform:none}16%{transform:scale(1.06,.9) rotate(-6deg)}34%{transform:scale(.96,1.07) rotate(4.5deg)}52%{transform:scale(1.03,.98) rotate(-2.5deg)}70%{transform:scale(.99,1.02) rotate(1.2deg)}86%{transform:scale(1.01,.995)}100%{transform:none}}
   #planetLayer.jit{animation:planetLayerAnim .7s cubic-bezier(.25,.8,.3,1)}
@@ -210,7 +207,7 @@
   
 
   <div id="planetOv"><img id="planetOvImg" src="./theme_microplanet.png" alt=""></div>
-  <div id="planetClip"><div id="planetLayer"><div id="planetTex"></div><div id="planetShade"></div></div></div>
+  <div id="planetClip"><img id="planetLayer" src="./planet_cut.png" alt=""></div>
   <div id="fishSquash"></div>
   <div id="mallet"><img id="malletImg" src="./mallet_sprite2.png" alt=""></div>
   <div id="digitBox"><img src="./zero_patch.png" alt=""><span id="merit">0</span></div>
@@ -379,7 +376,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
   }
   var malletFx=['none','saturate(1.3) hue-rotate(-20deg)','sepia(.3) saturate(1.5) hue-rotate(-30deg)','contrast(1.3) saturate(1.4)','saturate(1.1) hue-rotate(180deg)'];
   var malletImgs=['./mallet_sprite2.png','./mallet_mushroom_t.png','./mallet_dragon_t.png','./mallet_microplanet_t.png','./mallet_popcorn_t.png'];
-  var themeImgs=['./zen_en_2k.png','./theme_mushroom.png','./theme_dragon.png','./gpt_planet_new.png','./gpt_popcorn_new3.png'];
+  var themeImgs=['./zen_en_2k.png','./theme_mushroom.png','./theme_dragon.png','./gpt_space_bg.png','./gpt_popcorn_new3.png'];
   var planetLayerSrc='./planet_cut.png';
   var themes=['Default Zen','Mushroom','Dragon','Micro Planet','Popcorn Microwave'];
   var themeIdx=0; document.getElementById('scene').setAttribute('data-t',0);
@@ -705,17 +702,17 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
 
 (function planetAnim(){
   var el=document.getElementById('planetLayer'); var cl=document.getElementById('planetClip');
-  var tex=document.getElementById('planetTex');
   if(el){
     var t=performance.now();
     if(!window.__pLast) window.__pLast=t;
     var dt=Math.min(0.05,(t-window.__pLast)/1000); window.__pLast=t;
-    if(window.__pSpd===undefined) window.__pSpd=14;
-    window.__pSpd += (14-window.__pSpd)*Math.min(1,dt*1.5);
+    if(window.__pAng===undefined) window.__pAng=0;
+    if(window.__pSpd===undefined) window.__pSpd=10;
+    window.__pAng=(window.__pAng+window.__pSpd*dt)%360;
+    window.__pSpd += (10-window.__pSpd)*Math.min(1,dt*1.6);
     if(cl && cl.style.display!=='none'){
       var bob=Math.sin(t/1000*0.95)*1.1;
-      el.style.transform='translateY('+bob.toFixed(2)+'%)';
-      if(tex) tex.style.animationDuration=(360/Math.max(6,window.__pSpd)).toFixed(2)+'s';
+      el.style.transform='translateY('+bob.toFixed(2)+'%) rotate('+window.__pAng.toFixed(2)+'deg)';
     }
   }
   requestAnimationFrame(planetAnim);
