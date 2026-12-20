@@ -84,6 +84,7 @@
   @keyframes btnBreath{0%,100%{box-shadow:0 0 0 1.6px rgba(233,201,143,.14),0 0 8px rgba(233,201,143,.12)}50%{box-shadow:0 0 0 3px rgba(233,201,143,.42),0 0 16px rgba(233,201,143,.36)}}
   #btnStrike,#btnTheme{border-radius:999px;animation:none;background:transparent;box-shadow:none;transition:transform .07s ease, filter .07s ease}
   #btnStrike::before,#btnTheme::before{content:"";position:absolute;inset:0;border-radius:999px;pointer-events:none;background:linear-gradient(180deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.07) 40%, rgba(0,0,0,0) 58%, rgba(0,0,0,.26) 100%);box-shadow:inset 0 2px 3px rgba(255,255,255,.35), inset 0 -3px 6px rgba(0,0,0,.38), 0 4px 8px rgba(0,0,0,.45)}
+  #btnStrike.pressing::before,#btnTheme.pressing::before{background:rgba(0,0,0,.30)!important;box-shadow:inset 0 3px 8px rgba(0,0,0,.65)!important}
   #btnStrike:active::before,#btnTheme:active::before{content:"";position:absolute;inset:0;border-radius:999px;background:rgba(255,255,255,.18);box-shadow:inset 0 3px 7px rgba(0,0,0,.5);pointer-events:none}
   #btnStrike:hover,#btnTheme:hover{filter:brightness(1.14)}
   #btnStrike:active,#btnTheme:active{transform:scale(.98);filter:brightness(.9)}
@@ -725,6 +726,11 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     var b=this; if(!b) return; var f=document.createElement('div'); f.className='tflash'; b.appendChild(f); setTimeout(function(){f.remove();},520);
   });
   document.getElementById('btnStrike').addEventListener('click',strike);
+
+(function(){ ['btnStrike','btnTheme'].forEach(function(id){ var b=document.getElementById(id); if(!b) return;
+  ['pointerdown','touchstart'].forEach(function(ev){ b.addEventListener(ev,function(){ b.classList.add('pressing'); setTimeout(function(){ b.classList.remove('pressing'); },140); },{passive:true}); });
+  ['pointerup','pointercancel','pointerleave','touchend'].forEach(function(ev){ b.addEventListener(ev,function(){ setTimeout(function(){ b.classList.remove('pressing'); },110); },{passive:true}); });
+}); })();
   document.getElementById('btnTheme').addEventListener('click',changeTheme);
   document.getElementById('themeFloat').addEventListener('click',changeTheme);
   document.getElementById('wantGo').addEventListener('click',function(){ var v=document.getElementById('wantInput').value.trim(); if(v) generate(v); });
