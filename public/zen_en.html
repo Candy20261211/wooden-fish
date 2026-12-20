@@ -92,6 +92,7 @@
     box-shadow:inset 0 3px 8px rgba(0,0,0,.55), inset 0 -1px 1px rgba(255,255,255,.12), 0 1px 0 rgba(70,46,16,.7), 0 2px 6px rgba(0,0,0,.5)}
   #scene[data-t="0"].hit #fishSquash{animation:squash0 .58s cubic-bezier(.2,.85,.25,1)}
   #scene[data-t="1"].hit #fishSquash{animation:squash1 .95s cubic-bezier(.25,.8,.3,1)}
+  #scene[data-t="2"].hit #fishSquash,#scene[data-t="3"].hit #fishSquash,#scene[data-t="4"].hit #fishSquash{opacity:0!important;animation:none!important}
   @keyframes squash0{0%{transform:translate(0,0) rotate(0deg) scale(1,1)}12%{transform:translate(-0.9%,0.6%) rotate(-3.4deg) scale(1.07,.88)}30%{transform:translate(0.8%,-0.5%) rotate(3.2deg) scale(.97,1.05)}48%{transform:translate(-0.5%,0.3%) rotate(-2.2deg) scale(1.03,.98)}66%{transform:translate(0.3%,-.2%) rotate(1.3deg) scale(.995,1.01)}84%{transform:translate(-.15%,.1%) rotate(-.6deg) scale(1,1)}100%{transform:translate(0,0) rotate(0deg) scale(1,1)}}
   @keyframes squash1{0%{transform:scale(1,1)}10%{transform:scale(1.10,.72)}26%{transform:scale(.95,1.10)}42%{transform:scale(1.05,.93)}58%{transform:scale(.98,1.04)}72%{transform:scale(1.015,.985)}86%{transform:scale(.995,1.005)}100%{transform:scale(1,1)}}
   .fxp{position:absolute;z-index:22;pointer-events:none;line-height:1;text-shadow:0 0 10px rgba(255,220,160,.5);animation:fxUp .85s cubic-bezier(.2,.7,.3,1) forwards}
