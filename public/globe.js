@@ -89,7 +89,7 @@
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
     texReady=true;
   };
-  img.src='./globe_tex.png';
+  img.src='./globe_tex2.png';
 
   gl.clearColor(0,0,0,0);
   gl.enable(gl.DEPTH_TEST);
