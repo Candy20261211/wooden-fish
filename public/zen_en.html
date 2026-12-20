@@ -512,8 +512,8 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
   }
   function fxZen(){
     var r=scene.getBoundingClientRect(), u=r.width/100, cx=(window._px!=null?window._px:46), cy=(window._py!=null?window._py:42);
-    fxPuffRing(cx,cy,6,'rgba(244,214,150,.7)',620,0);
-    fxPuffRing(cx,cy,8,'rgba(244,214,150,.38)',780,90);
+    var rg1=fxPuffRing(cx,cy,9,'rgba(244,214,150,.7)',620,0); rg1.style.filter='blur(3px)';
+    var rg2=fxPuffRing(cx,cy,12,'rgba(244,214,150,.38)',780,90); rg2.style.filter='blur(4px)';
     for(var i=0;i<8;i++){
       var ang=i*45+Math.random()*8-4;
       var el=document.createElement('div'); el.className='fx';
