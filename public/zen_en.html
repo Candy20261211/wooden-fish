@@ -521,7 +521,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
       var txp=5+Math.random()*90;
       var lx=(txp/100*r.width)-(cx/100*r.width);
       var ly=landY+(Math.random()*8-6)*u;
-      var lx2=lx+(Math.random()*14-7)*u;
+      var lx2=lx;
       var dur=1250+Math.random()*350;
       coin.animate([
         {transform:'translate(calc(-50% + '+(cdx*.45)+'px), calc(-50% + '+(cdy*.45)+'px)) scale(.4)',opacity:0},
