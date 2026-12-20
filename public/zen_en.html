@@ -206,18 +206,15 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
       }
       if(themeIdx===1){
         (function(){
-          var dur=0.24; var bf=actx.createBuffer(1,Math.floor(actx.sampleRate*dur),actx.sampleRate); var dd=bf.getChannelData(0);
-          for(var i=0;i<dd.length;i++){ dd[i]=(Math.random()*2-1)*Math.pow(1-i/dd.length,2); }
+          var dur=0.26; var bf=actx.createBuffer(1,Math.floor(actx.sampleRate*dur),actx.sampleRate); var dd=bf.getChannelData(0);
+          for(var i=0;i<dd.length;i++){ dd[i]=(Math.random()*2-1)*Math.pow(1-i/dd.length,2.5); }
           var src=actx.createBufferSource(); src.buffer=bf;
-          var lp=actx.createBiquadFilter(); lp.type='bandpass'; lp.frequency.setValueAtTime(420,t); lp.frequency.exponentialRampToValueAtTime(150,t+0.2); lp.Q.value=0.9;
-          var ng=actx.createGain(); ng.gain.setValueAtTime(0.45,t); ng.gain.exponentialRampToValueAtTime(0.001,t+0.26);
+          var lp=actx.createBiquadFilter(); lp.type='bandpass'; lp.frequency.setValueAtTime(320,t); lp.frequency.exponentialRampToValueAtTime(140,t+0.22); lp.Q.value=1.6;
+          var ng=actx.createGain(); ng.gain.setValueAtTime(0.5,t); ng.gain.exponentialRampToValueAtTime(0.001,t+0.28);
           src.connect(lp); lp.connect(ng); ng.connect(actx.destination); src.start(t);
-          var o3=actx.createOscillator(), g3=actx.createGain(); o3.type='sine'; o3.frequency.setValueAtTime(230,t); o3.frequency.exponentialRampToValueAtTime(70,t+0.2);
-          g3.gain.setValueAtTime(0.34,t); g3.gain.exponentialRampToValueAtTime(0.001,t+0.34);
-          o3.connect(g3); g3.connect(actx.destination); o3.start(t); o3.stop(t+0.36);
-          var o4=actx.createOscillator(), g4=actx.createGain(); o4.type='sine'; o4.frequency.setValueAtTime(82,t); o4.frequency.exponentialRampToValueAtTime(48,t+0.22);
-          g4.gain.setValueAtTime(0.40,t); g4.gain.exponentialRampToValueAtTime(0.001,t+0.3);
-          o4.connect(g4); g4.connect(actx.destination); o4.start(t); o4.stop(t+0.32);
+          var o3=actx.createOscillator(), g3=actx.createGain(); o3.type='sine'; o3.frequency.setValueAtTime(190,t); o3.frequency.exponentialRampToValueAtTime(80,t+0.22);
+          g3.gain.setValueAtTime(0.45,t); g3.gain.exponentialRampToValueAtTime(0.001,t+0.3);
+          o3.connect(g3); g3.connect(actx.destination); o3.start(t); o3.stop(t+0.32);
         })();
         return;
       }
