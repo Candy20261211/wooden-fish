@@ -153,6 +153,8 @@
   #clouds{position:absolute;left:35%;top:27%;width:28%;height:28%;border-radius:50%;overflow:hidden;pointer-events:none;z-index:5;display:none;-webkit-mask-image:radial-gradient(circle at 50% 50%, rgba(0,0,0,1) 62%, rgba(0,0,0,0) 98%);mask-image:radial-gradient(circle at 50% 50%, rgba(0,0,0,1) 62%, rgba(0,0,0,0) 98%)}
   #clouds i{position:absolute;border-radius:50%;filter:blur(4px);opacity:.5;background:radial-gradient(ellipse at 50% 50%, rgba(255,255,255,.85), rgba(240,246,255,.45) 55%, rgba(255,255,255,0) 78%);animation:cloudMove linear infinite}
   @keyframes cloudMove{0%{transform:translateX(0)}100%{transform:translateX(var(--cx))}}
+  #scene.switching #btnStrike, #scene.switching #btnTheme{animation:none!important;opacity:0!important;box-shadow:none!important;filter:none!important}
+  #scene.switching #btnStrike::after{display:none!important}
   .hot{position:absolute;background:transparent;border:0;padding:0;cursor:pointer;border-radius:14px;z-index:25}
   #hitFish{left:22%;top:18%;width:50%;height:46%;border-radius:40%}
   #btnStrike{left:35.0%;top:64.8%;width:30.0%;height:8.7%}
@@ -430,6 +432,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     for(var k=0;k<ypts.length;k++){ var y=document.createElement('i'); var ys=(0.5+Math.random()*0.4).toFixed(2); y.textContent='✦'; y.style.cssText='left:'+ypts[k][0]+'%;top:'+ypts[k][1]+'%;font-size:'+ys+'vw;color:#ffe6a0;text-shadow:0 0 6px rgba(255,214,130,.95);animation-delay:'+(-Math.random()*3.2)+'s;animation-duration:'+(1.1+Math.random()*3.6).toFixed(2)+'s'; st.appendChild(y); } })();
   async function changeTheme(){
     tick();
+    var _sw=document.getElementById('scene'); if(_sw){ _sw.classList.add('switching'); setTimeout(function(){ _sw.classList.remove('switching'); },560); }
     (function(){ var b=document.getElementById('btnTheme'); if(!b) return; var f=document.createElement('div'); f.className='tflash'; b.appendChild(f); setTimeout(function(){f.remove();},520); })();
     document.querySelectorAll('.tflash,.impactFlash').forEach(function(e){e.remove();});
     var _sc=document.getElementById('scene'); if(_sc) _sc.classList.remove('hit');
