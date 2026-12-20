@@ -492,7 +492,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     fxPuffRing(cx,cy,15,'rgba(150,220,255,.95)',600,0);
     fxPuffRing(cx,cy,21,'rgba(120,190,255,.55)',760,80);
     var tg=document.createElement('div'); tg.className='fx';
-    tg.style.cssText='left:36%;top:44%;width:'+(11*u)+'px;height:'+(3.6*u)+'px;border-radius:48% 16% 16% 48% / 50% 46% 46% 50%;background:linear-gradient(180deg,#ff9db0,#e94a6b 60%,#c22e52);box-shadow:0 0 10px rgba(255,120,150,.7);transform-origin:4% 50%';
+    tg.style.cssText='left:56%;top:45%;width:'+(11*u)+'px;height:'+(3.6*u)+'px;border-radius:48% 16% 16% 48% / 50% 46% 46% 50%;background:linear-gradient(180deg,#ff9db0,#e94a6b 60%,#c22e52);box-shadow:0 0 10px rgba(255,120,150,.7);transform-origin:4% 50%';
     tg.innerHTML='<div style="position:absolute;left:18%;top:42%;width:56%;height:16%;border-radius:999px;background:rgba(120,20,45,.45)"></div>';
     fxLayer.appendChild(tg);
     fxAn(tg,[
@@ -507,7 +507,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     for(var i=0;i<20;i++){
       var dx=-(8+Math.random()*20)*u, dy0=-(6+Math.random()*14)*u;
       var sz=(1.4+Math.random()*2.2)*u;
-      fxParticle(37,44,sz,'radial-gradient(circle at 35% 30%, #ffffff, #a8dfff 50%, rgba(90,170,255,0))','0 0 7px rgba(160,220,255,.85)',
+      fxParticle(56,45,sz,'radial-gradient(circle at 35% 30%, #ffffff, #a8dfff 50%, rgba(90,170,255,0))','0 0 7px rgba(160,220,255,.85)',
         [{transform:'translate(-50%,-50%) scale(.3)',opacity:0},
          {transform:'translate(calc(-50% + '+(dx*.5)+'px), calc(-50% + '+dy0+'px)) scale(1)',opacity:.95,offset:.3},
          {transform:'translate(calc(-50% + '+dx+'px), calc(-50% + '+(dy0+22*u)+'px)) scale(.5)',opacity:0}],
