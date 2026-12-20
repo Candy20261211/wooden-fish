@@ -492,18 +492,19 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     fxPuffRing(cx,cy,15,'rgba(150,220,255,.95)',600,0);
     fxPuffRing(cx,cy,21,'rgba(120,190,255,.55)',760,80);
     var tg=document.createElement('div'); tg.className='fx';
-    tg.style.cssText='left:56%;top:45%;width:'+(11*u)+'px;height:'+(3.6*u)+'px;border-radius:48% 16% 16% 48% / 50% 46% 46% 50%;background:linear-gradient(180deg,#ff9db0,#e94a6b 60%,#c22e52);box-shadow:0 0 10px rgba(255,120,150,.7);transform-origin:4% 50%';
-    tg.innerHTML='<div style="position:absolute;left:18%;top:42%;width:56%;height:16%;border-radius:999px;background:rgba(120,20,45,.45)"></div>';
+    tg.style.cssText='left:56%;top:45%;width:'+(5.2*u)+'px;height:'+(13*u)+'px;border-radius:42% 42% 50% 50% / 14% 14% 86% 86%;background:linear-gradient(180deg,#c23a55,#e8546f 35%,#ff8fa3 72%,#ffb3c1);box-shadow:inset 0 -6px 10px rgba(160,20,50,.35), 0 0 12px rgba(255,110,140,.45);transform-origin:50% 0%;transform:rotate(0deg) scaleY(.05)';
+    tg.innerHTML='<div style="position:absolute;left:44%;top:12%;width:12%;height:66%;border-radius:999px;background:linear-gradient(180deg,rgba(120,10,40,0),rgba(120,10,40,.45) 30%,rgba(120,10,40,.4) 75%,rgba(120,10,40,0))"></div>';
     fxLayer.appendChild(tg);
     fxAn(tg,[
-      {transform:'rotate(85deg) scaleX(.08)',opacity:1},
-      {transform:'rotate(122deg) scaleX(1.06)',opacity:1,offset:.2},
-      {transform:'rotate(90deg) scaleX(1.0)',opacity:1,offset:.38},
-      {transform:'rotate(118deg) scaleX(1.03)',opacity:1,offset:.56},
-      {transform:'rotate(96deg) scaleX(.97)',opacity:1,offset:.74},
-      {transform:'rotate(112deg) scaleX(.5)',opacity:1,offset:.9},
-      {transform:'rotate(90deg) scaleX(.05)',opacity:1}
-    ],{duration:1050,easing:'cubic-bezier(.35,.1,.35,1)'});
+      {transform:'rotate(-4deg) scaleY(.04)'},
+      {transform:'rotate(-9deg) scaleY(1.06)',offset:.18},
+      {transform:'rotate(7deg) scaleY(1)',offset:.34},
+      {transform:'rotate(-6deg) scaleY(1.02)',offset:.5},
+      {transform:'rotate(4deg) scaleY(.99)',offset:.65},
+      {transform:'rotate(-3deg) scaleY(1.01)',offset:.78},
+      {transform:'rotate(2deg) scaleY(.6)',offset:.9},
+      {transform:'rotate(0deg) scaleY(.04)'}
+    ],{duration:1150,easing:'cubic-bezier(.35,.1,.35,1)'});
     for(var i=0;i<20;i++){
       var dx=-(8+Math.random()*20)*u, dy0=-(6+Math.random()*14)*u;
       var sz=(1.4+Math.random()*2.2)*u;
