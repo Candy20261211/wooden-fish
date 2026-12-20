@@ -103,12 +103,15 @@
     @keyframes bgDragon{0%{transform:none}18%{transform:translate(-1.1%,.6%) rotate(-1.3deg) scale(1.025)}40%{transform:translate(.95%,-.5%) rotate(1.0deg) scale(1.012)}62%{transform:translate(-.5%,.28%) rotate(-.5deg)}82%{transform:translate(.2%,-.12%) rotate(.2deg)}100%{transform:none}}
   @keyframes bgPlanet{0%{transform:none}26%{transform:rotate(-1.8deg) scale(1.018)}52%{transform:rotate(1.4deg) scale(1.012)}74%{transform:rotate(-.6deg) scale(1.004)}100%{transform:none}}
   @keyframes bgPop{0%{transform:none}10%{transform:translate(1.3%,.9%) rotate(.5deg)}22%{transform:translate(-1.2%,-.8%) rotate(-.5deg)}34%{transform:translate(1.0%,.6%) rotate(.4deg)}46%{transform:translate(-.8%,-.5%) rotate(-.3deg)}58%{transform:translate(.5%,.3%)}70%{transform:translate(-.3%,-.2%)}100%{transform:none}}
-  #scene[data-t="2"].hit .bg{animation:bgDragon .58s cubic-bezier(.2,.8,.3,1)}
   #scene[data-t="3"].hit .bg{animation:bgPlanet .8s ease-out}
   #popMic{position:absolute;left:20%;top:25%;width:34%;height:38%;overflow:hidden;pointer-events:none;z-index:3;display:none;-webkit-mask-image:radial-gradient(closest-side,rgba(0,0,0,1) 76%,rgba(0,0,0,0) 100%);mask-image:radial-gradient(closest-side,rgba(0,0,0,1) 76%,rgba(0,0,0,0) 100%);transform-origin:50% 50%}
   #popMic img{position:absolute;left:-58.8%;top:-65.8%;width:294.1%;height:263.2%;max-width:none}
   @keyframes popMicJit{0%{transform:none}15%{transform:scale(1.022,.965) rotate(-.35deg)}32%{transform:scale(.99,1.022) rotate(.3deg)}48%{transform:scale(1.012,.99) rotate(-.18deg)}64%{transform:scale(.996,1.008) rotate(.12deg)}80%{transform:scale(1.003,.998)}100%{transform:none}}
   #popMic.jit{animation:popMicJit .45s linear}
+  #dragonOv{position:absolute;left:32%;top:23%;width:26%;height:26%;overflow:hidden;pointer-events:none;z-index:3;display:none;transform-origin:50% 55%;-webkit-mask-image:radial-gradient(closest-side,rgba(0,0,0,1) 72%,rgba(0,0,0,0) 100%);mask-image:radial-gradient(closest-side,rgba(0,0,0,1) 72%,rgba(0,0,0,0) 100%)}
+  #dragonOv img{position:absolute;left:-123.1%;top:-88.5%;width:384.6%;height:384.6%;max-width:none}
+  @keyframes dragonJit{0%{transform:none}16%{transform:scale(1.04,.94) rotate(-2.2deg) translateY(1%)}34%{transform:scale(.97,1.05) rotate(1.8deg) translateY(-1%)}52%{transform:scale(1.03,.97) rotate(-1.1deg)}68%{transform:scale(.99,1.02) rotate(.7deg)}84%{transform:scale(1.01,.995) rotate(-.3deg)}100%{transform:none}}
+  #dragonOv.jit{animation:dragonJit .62s cubic-bezier(.25,.8,.3,1)}
   .hot{position:absolute;background:transparent;border:0;padding:0;cursor:pointer;border-radius:14px;z-index:25}
   #hitFish{left:22%;top:18%;width:50%;height:46%;border-radius:40%}
   #btnStrike{left:35%;top:64.5%;width:30%;height:8%}
@@ -161,6 +164,7 @@
   <div id="fxLayer"></div>
   <img class="bg" src="./zen_en_2k.png" alt="Burn The Chat — Wooden Fish">
   <div id="popMic"><img id="popMicImg" src="./theme_popcorn.png" alt=""></div>
+  <div id="dragonOv"><img id="dragonOvImg" src="./theme_dragon.png" alt=""></div>
   <div id="fishSquash"></div>
   <div id="mallet"><img id="malletImg" src="./mallet_sprite2.png" alt=""></div>
   <div id="digitBox"><img src="./zero_patch.png" alt=""><span id="merit">0</span></div>
@@ -357,6 +361,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     var _bgEl=document.querySelector('#scene>.bg'); _bgEl.style.transition='opacity .28s ease, transform .35s ease'; _bgEl.style.opacity=0; _bgEl.style.transform='scale(1.03)'; setTimeout(function(){ _bgEl.src=themeImgs[themeIdx]; _bgEl.style.opacity=1; _bgEl.style.transform='none'; },200);
     document.getElementById('fishSquash').style.backgroundImage='url('+themeImgs[themeIdx]+')';
     var _pm=document.getElementById('popMic'); if(_pm){ _pm.style.display=(themeIdx===4?'block':'none'); document.getElementById('popMicImg').src=themeImgs[themeIdx]; }
+    var _dr=document.getElementById('dragonOv'); if(_dr){ _dr.style.display=(themeIdx===2?'block':'none'); document.getElementById('dragonOvImg').src=themeImgs[themeIdx]; }
     document.getElementById('fishSquash').style.display='';
     document.getElementById('malletImg').src=malletImgs[themeIdx]||malletImgs[0];
     document.getElementById('malletImg').style.filter=(themeIdx===0?('drop-shadow(3px 6px 5px rgba(0,0,0,.55)) '+(malletFx[themeIdx]||'none')):'none');
@@ -635,6 +640,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     (function(){ var f=document.createElement('div'); f.className='impactFlash'; var u=scene.getBoundingClientRect().width/100; f.style.left=(window._px||46)+'%'; f.style.top=(window._py||42)+'%'; f.style.width=(30*u)+'px'; f.style.height=(30*u)+'px'; scene.appendChild(f);
       try{ f.animate([{transform:'translate(-50%,-50%) scale(.15)',opacity:1},{transform:'translate(-50%,-50%) scale(1.6)',opacity:0}],{duration:380,easing:'cubic-bezier(.2,.8,.3,1)'}); }catch(e){}
       setTimeout(function(){ f.remove(); },420); })();
+    if(themeIdx===2){ var dr=document.getElementById('dragonOv'); if(dr){ dr.classList.remove('jit'); void dr.offsetWidth; dr.classList.add('jit'); } }
     if(themeIdx===4){ popcornBurst(); var pm=document.getElementById('popMic'); if(pm){ pm.classList.remove('jit'); void pm.offsetWidth; pm.classList.add('jit'); } }
     knock(); ring(); if(navigator.vibrate) try{navigator.vibrate(18);}catch(e){}
     combo++; clearTimeout(comboT); comboT=setTimeout(function(){combo=0;cardShown=false;},1500);
