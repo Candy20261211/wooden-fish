@@ -417,9 +417,9 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     await streamCard(prompt,'Merit Card');
   }
 
-  (function(){ var st=document.getElementById('stars'); if(!st) return; var pts=[[4,14],[12,30],[20,9],[27,44],[6,52],[78,12],[90,26],[96,44],[75,34],[88,50]]; var gl=['✦']; for(var i=0;i<pts.length;i++){ var d=document.createElement('i'); var sz=(0.5+Math.random()*0.45).toFixed(2); d.textContent=gl[i%gl.length]; d.style.cssText='left:'+pts[i][0]+'%;top:'+pts[i][1]+'%;font-size:'+sz+'vw;animation-delay:'+(-Math.random()*3.2)+'s;animation-duration:'+(2.2+Math.random()*2.6)+'s'; st.appendChild(d); }
+  (function(){ var st=document.getElementById('stars'); if(!st) return; var pts=[[4,14],[12,30],[20,9],[27,44],[6,52],[78,12],[90,26],[96,44],[75,34],[88,50]]; var gl=['✦']; for(var i=0;i<pts.length;i++){ var d=document.createElement('i'); var sz=(0.5+Math.random()*0.45).toFixed(2); d.textContent=gl[i%gl.length]; d.style.cssText='left:'+pts[i][0]+'%;top:'+pts[i][1]+'%;font-size:'+sz+'vw;animation-delay:'+(-Math.random()*3.2)+'s;animation-duration:'+(1.5+Math.random()*4.8).toFixed(2)+'s'; st.appendChild(d); }
     var ypts=[[3,36],[10,18],[18,50],[29,22],[80,40],[86,18],[94,32],[72,52]];
-    for(var k=0;k<ypts.length;k++){ var y=document.createElement('i'); var ys=(0.5+Math.random()*0.4).toFixed(2); y.textContent='✦'; y.style.cssText='left:'+ypts[k][0]+'%;top:'+ypts[k][1]+'%;font-size:'+ys+'vw;color:#ffe6a0;text-shadow:0 0 6px rgba(255,214,130,.95);animation-delay:'+(-Math.random()*3.2)+'s;animation-duration:'+(1.8+Math.random()*2.4)+'s'; st.appendChild(y); } })();
+    for(var k=0;k<ypts.length;k++){ var y=document.createElement('i'); var ys=(0.5+Math.random()*0.4).toFixed(2); y.textContent='✦'; y.style.cssText='left:'+ypts[k][0]+'%;top:'+ypts[k][1]+'%;font-size:'+ys+'vw;color:#ffe6a0;text-shadow:0 0 6px rgba(255,214,130,.95);animation-delay:'+(-Math.random()*3.2)+'s;animation-duration:'+(1.1+Math.random()*3.6).toFixed(2)+'s'; st.appendChild(y); } })();
   async function changeTheme(){
     tick();
     (function(){ var b=document.getElementById('btnTheme'); if(!b) return; var f=document.createElement('div'); f.className='tflash'; b.appendChild(f); setTimeout(function(){f.remove();},520); })();
