@@ -192,8 +192,6 @@
   #scene[data-t="4"] #btnTheme{left:39.0%;top:86.0%;width:22.0%;height:6.0%}
   #orbitDots{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;display:none}
   #orbitDots i{position:absolute;width:1.05%;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle,#fffbe6 0%,#ffe08a 45%,rgba(255,214,130,0) 72%);box-shadow:0 0 12px 4px rgba(255,220,140,.5);margin-left:-.52%;margin-top:-.52%;will-change:transform,opacity}
-  #globeCanvas{position:absolute;left:34%;top:26.5%;width:32%;height:auto;display:none;z-index:4;pointer-events:none;filter:drop-shadow(0 0 26px rgba(110,230,220,.28))}
-  #globeCanvas.jit{animation:planetLayerAnim .7s cubic-bezier(.25,.8,.3,1)}
 </style>
 <link rel="stylesheet" href="./panel.css">
 </head>
@@ -212,7 +210,6 @@
 
   <div id="planetOv"><img id="planetOvImg" src="./theme_microplanet.png" alt=""></div>
   <div id="planetClip"><img id="planetLayer" src="./planet_cut.png" alt=""></div>
-  <canvas id="globeCanvas"></canvas>
   <div id="orbitDots"></div>
   <div id="fishSquash"></div>
   <div id="mallet"><img id="malletImg" src="./mallet_sprite2.png" alt=""></div>
@@ -417,7 +414,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     var _pm=document.getElementById('popMic'); if(_pm){ _pm.style.display='none'; document.getElementById('popMicImg').src=themeImgs[themeIdx]; }
     var _dr=document.getElementById('dragonOv'); if(_dr){ _dr.style.display='none'; document.getElementById('dragonOvImg').src=themeImgs[themeIdx]; }
     var _pl=document.getElementById('planetOv'); if(_pl){ _pl.style.display='none'; }
-    var _pll=document.getElementById('planetClip'); if(_pll){ _pll.style.display='none'; } var _gl=document.getElementById('globeCanvas'); if(_gl){ _gl.style.display=(themeIdx===3?'block':'none'); } var _od=document.getElementById('orbitDots'); if(_od){ _od.style.display=(themeIdx===3?'block':'none'); }
+    var _pll=document.getElementById('planetClip'); if(_pll){ _pll.style.display=(themeIdx===3?'block':'none'); } var _od=document.getElementById('orbitDots'); if(_od){ _od.style.display=(themeIdx===3?'block':'none'); }
     document.getElementById('fishSquash').style.display='';
     document.getElementById('malletImg').src=malletImgs[themeIdx]||malletImgs[0];
     document.getElementById('malletImg').style.filter=(themeIdx===0?('drop-shadow(3px 6px 5px rgba(0,0,0,.55)) '+(malletFx[themeIdx]||'none')):'none');
@@ -671,7 +668,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
       try{ f.animate([{transform:'translate(-50%,-50%) scale(.15)',opacity:1},{transform:'translate(-50%,-50%) scale(1.6)',opacity:0}],{duration:380,easing:'cubic-bezier(.2,.8,.3,1)'}); }catch(e){}
       setTimeout(function(){ f.remove(); },420); })();
     if(themeIdx===4){ popcornBurst(); startPopDude(); }
-    if(themeIdx===3){ window.__pSpd=560; var _pl2=document.getElementById('globeCanvas')||document.getElementById('planetLayer'); if(_pl2){ _pl2.classList.remove('jit'); void _pl2.offsetWidth; _pl2.classList.add('jit'); setTimeout(function(){ _pl2.classList.remove('jit'); },720); } }
+    if(themeIdx===3){ window.__pSpd=560; var _pl2=document.getElementById('planetLayer'); if(_pl2){ _pl2.classList.remove('jit'); void _pl2.offsetWidth; _pl2.classList.add('jit'); setTimeout(function(){ _pl2.classList.remove('jit'); },720); } }
     knock(); ring(); if(navigator.vibrate) try{navigator.vibrate(18);}catch(e){}
     combo++; clearTimeout(comboT); comboT=setTimeout(function(){combo=0;cardShown=false;},1500);
     burst(); fxBurst(); fxTheme();
@@ -750,6 +747,5 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
 
 (function initOrbit(){ var od=document.getElementById('orbitDots'); if(!od) return; for(var i=0;i<10;i++){ od.appendChild(document.createElement('i')); } })();
 </script>
-<script src="./globe.js"></script>
 </body>
 </html>
