@@ -217,7 +217,7 @@
   <div id="orbitDots"></div>
   <div id="fishSquash"></div>
   <div id="mallet"><img id="malletImg" src="./mallet_sprite2.png" alt=""></div>
-  <div id="digitBox"><img src="./zero_patch.png" alt=""><span id="merit">0</span></div>
+  <div id="digitBox"><img id="zeroPatch" src="./zero_patch_0.png" alt=""><span id="merit">0</span></div>
   <div id="plus">+1</div>
   <div id="hint">Strike <b>3× in a row</b> — the Merit Card pops out</div>
   <button id="hitFish" class="hot" aria-label="Tap the wooden fish"></button>
@@ -414,6 +414,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     var _pd=document.getElementById('popDude'); if(_pd){ _pd.classList.remove('on','walk','sit','eat','sitdown'); }
     if(window.__coins){ window.__coins.forEach(function(e){e.remove();}); window.__coins=[]; }
     document.getElementById('scene').setAttribute('data-t',themeIdx);
+    var _zp=document.getElementById('zeroPatch'); if(_zp){ _zp.src='./zero_patch_'+themeIdx+'.png'; }
     var _st=document.getElementById('stars'); if(_st) _st.style.display=(themeIdx===3?'block':'none'); var _ms=document.getElementById('mist'); if(_ms) _ms.style.display=(themeIdx===3?'block':'none'); var _cl=document.getElementById('clouds'); if(_cl) _cl.style.display=(themeIdx===3?'block':'none');
     var _h=document.getElementById('hint'); if(_h) _h.style.display=(themeIdx===0?'block':'none');
     var name=themes[themeIdx];
