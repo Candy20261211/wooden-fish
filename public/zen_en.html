@@ -197,7 +197,7 @@
 </head>
 <body>
 <div id="scene">
-  <video id="popDude" src="./dude.webm" muted playsinline preload="auto"></video>
+  <img id="popDude" src="./dude_spin/d01.png" alt="">
   <div id="burstLayer"></div>
   <div id="fxLayer"></div>
   <img class="bg" src="./zen_en_2k.png" alt="Burn The Chat — Wooden Fish">
@@ -644,9 +644,8 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
   }
   function startPopDude(){
     var v=document.getElementById('popDude'); if(!v) return;
-    v.classList.add('on');
-    try{ v.currentTime=0; v.play(); }catch(e){}
-    clearTimeout(window.__pdT); window.__pdT=setTimeout(function(){ v.classList.remove('on'); try{v.pause();}catch(e){} },5300);
+    v.classList.add('on'); window.__pdStart=performance.now();
+    clearTimeout(window.__pdT); window.__pdT=setTimeout(function(){ v.classList.remove('on'); },5300);
   }
   function fxTheme(){
     if(themeIdx===0) fxZen();
@@ -745,6 +744,23 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
 })();
 
 (function initOrbit(){ var od=document.getElementById('orbitDots'); if(!od) return; for(var i=0;i<10;i++){ od.appendChild(document.createElement('i')); } })();
+</script>
+
+<script>
+(function dudeSpin(){
+  var el=document.getElementById('popDude'); if(!el) return;
+  var n=36, cur=-1;
+  for(var i=1;i<=n;i++){ var im=new Image(); im.src='./dude_spin/d'+(i<10?'0':'')+i+'.png'; }
+  function tick(t){
+    if(el.classList.contains('on')){
+      if(!window.__pdStart) window.__pdStart=t;
+      var f=Math.floor(((t-window.__pdStart)/2400)*n)%n;
+      if(f!==cur){ cur=f; el.src='./dude_spin/d'+(f+1<10?'0':'')+(f+1)+'.png'; }
+    } else { window.__pdStart=0; }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
 </script>
 </body>
 </html>
