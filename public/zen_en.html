@@ -91,7 +91,7 @@
   #btnStrike:hover,#btnTheme:hover{filter:brightness(1.14)}
   #btnStrike:active,#btnTheme:active{transform:scale(.998);filter:brightness(.94)}
   @keyframes strikeHi{0%,100%{opacity:0}50%{opacity:.95}}
-  #btnStrike::after{content:"";position:absolute;inset:-1.2% 0%;border-radius:999px;background:radial-gradient(circle at 50% 45%, rgba(255,250,228,.95), rgba(255,236,180,.6) 55%, rgba(255,224,150,.25) 85%);opacity:0;animation:strikeHi 2.6s ease-in-out infinite;pointer-events:none}
+  #btnStrike::after{content:"";position:absolute;inset:-1.2% 0.6%;border-radius:999px;background:radial-gradient(circle at 50% 45%, rgba(255,250,228,.95), rgba(255,236,180,.6) 55%, rgba(255,224,150,.25) 85%);opacity:0;animation:strikeHi 2.6s ease-in-out infinite;pointer-events:none}
   #btnStrike:active{transform:scale(.96)!important;filter:brightness(.88)!important}
   #btnTheme{animation:none!important}
   #btnTheme::after{content:"";position:absolute;inset:0;border-radius:999px;pointer-events:none;overflow:hidden;background:linear-gradient(112deg, rgba(255,255,255,0) 40%, rgba(255,249,228,.0) 44%, rgba(255,249,228,.62) 50%, rgba(255,249,228,0) 56%, rgba(255,255,255,0) 60%);background-size:260% 100%;background-position:150% 0;animation:sheenSweep 4.2s ease-in-out infinite}
