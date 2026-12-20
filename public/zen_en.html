@@ -155,8 +155,8 @@
   @keyframes cloudMove{0%{transform:translateX(0)}100%{transform:translateX(var(--cx))}}
   .hot{position:absolute;background:transparent;border:0;padding:0;cursor:pointer;border-radius:14px;z-index:25}
   #hitFish{left:22%;top:18%;width:50%;height:46%;border-radius:40%}
-  #btnStrike{left:35.0%;top:64.4%;width:30.0%;height:6.4%}
-  #btnTheme{left:38.5%;top:75.9%;width:21.3%;height:5.1%}
+  #btnStrike{left:35.0%;top:64.8%;width:30.0%;height:8.7%}
+  #btnTheme{left:38.5%;top:76.0%;width:21.4%;height:5.1%}
   :root{--accent:#e9c98f}
   #digitBox{position:absolute;left:43.84%;top:18.3%;width:1.7%;height:3.2%;pointer-events:none;}
   #digitBox img{width:100%;height:100%;display:block;}
@@ -431,6 +431,8 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
   async function changeTheme(){
     tick();
     (function(){ var b=document.getElementById('btnTheme'); if(!b) return; var f=document.createElement('div'); f.className='tflash'; b.appendChild(f); setTimeout(function(){f.remove();},520); })();
+    document.querySelectorAll('.tflash,.impactFlash').forEach(function(e){e.remove();});
+    var _sc=document.getElementById('scene'); if(_sc) _sc.classList.remove('hit');
     themeIdx=(themeIdx+1)%themes.length;
     var _pd=document.getElementById('popDude'); if(_pd){ _pd.classList.remove('on','walk','sit','eat'); }
     if(window.__coins){ window.__coins.forEach(function(e){e.remove();}); window.__coins=[]; }
