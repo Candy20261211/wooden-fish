@@ -247,10 +247,6 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
   function tick(){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended'){ try{actx.resume();}catch(e){} } var t=actx.currentTime; var o=actx.createOscillator(), g=actx.createGain(); o.type='triangle'; o.frequency.setValueAtTime(660,t); o.frequency.exponentialRampToValueAtTime(330,t+0.06); g.gain.setValueAtTime(0.18,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.12); o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+0.13); }catch(e){} }
   function knock(){
     try{
-      var _sf=['sfx_mokugyo.mp3','sfx_theme1.wav','sfx_theme2.wav','sfx_theme3.wav','sfx_theme4.wav'][themeIdx];
-      if(_sf){ var _a=new Audio(_sf); _a.play().catch(function(){}); return; }
-    }catch(e){}
-    try{
       actx=actx||new (window.AudioContext||window.webkitAudioContext)();
       if(actx.state==='suspended'){ try{actx.resume();}catch(e){} }
       var t=actx.currentTime;
