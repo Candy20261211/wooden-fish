@@ -414,7 +414,7 @@ document.getElementById('scene').addEventListener('pointermove',function(e){
     var _pm=document.getElementById('popMic'); if(_pm){ _pm.style.display='none'; document.getElementById('popMicImg').src=themeImgs[themeIdx]; }
     var _dr=document.getElementById('dragonOv'); if(_dr){ _dr.style.display='none'; document.getElementById('dragonOvImg').src=themeImgs[themeIdx]; }
     var _pl=document.getElementById('planetOv'); if(_pl){ _pl.style.display='none'; }
-    var _pll=document.getElementById('planetClip'); if(_pll){ _pll.style.display=(themeIdx===3?'block':'none'); } var _od=document.getElementById('orbitDots'); if(_od){ _od.style.display='none'; }
+    var _pll=document.getElementById('planetClip'); if(_pll){ _pll.style.display='none'; } var _od=document.getElementById('orbitDots'); if(_od){ _od.style.display='none'; }
     document.getElementById('fishSquash').style.display='';
     document.getElementById('malletImg').src=malletImgs[themeIdx]||malletImgs[0];
     document.getElementById('malletImg').style.filter=(themeIdx===0?('drop-shadow(3px 6px 5px rgba(0,0,0,.55)) '+(malletFx[themeIdx]||'none')):'none');
